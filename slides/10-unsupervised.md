@@ -52,7 +52,7 @@ What are some things we might be able to learn about the structure of the data?
 * density estimation
 
 
-![Unupervised learning problems.](../images/10-unsupervised-examples.png){ width=100% }
+![Unsupervised learning problems.](../images/10-unsupervised-examples.png){ width=100% }
 
 :::
 
@@ -112,7 +112,7 @@ $V = \{\alpha v | \alpha \in R\}$ are the vectors on the line spanned by $v$, th
 :::
 
 
-### PCA intution (1)
+### PCA intuition (1)
 
 ![Data with two features, on two axes. Data is centered.](../images/pca-intuition-part1.png){ width=60%}
 
@@ -159,7 +159,7 @@ OR, you can think of it as: data variance = remaining variance + lost variance!
 
 * sample variance $s_x^2 = \frac{1}{N} \sum_{i=1}^N (x_i - \bar{x}) ^2$
 * sample covariance $s_{xy} = \frac{1}{N} \sum_{i=1}^N (x_i - \bar{x})(y_i - \bar{y})$
-* $\text{Cov}(x, y)$ is a $p \times p$ matrix $Q$ with components:
+* $\text{Cov}(X)$ is a $p \times p$ matrix $Q$ with components:
 
 $$ Q_{k,l} = \frac{1}{N} \sum_{i=1}^N (x_{ik} - \bar{x}_k)(x_{il} - \bar{x}_l)$$
 
@@ -185,7 +185,7 @@ $$Q = \frac{1}{N} \widetilde{X} ^T \widetilde{X}$$
 
 ### Directional variance 
 
-Projection onto a unit vector $v$: $z_i= (v^T \widetilde{x}_i) v$
+Projection onto a unit vector $v$: $z_i= v^T x_i$
 
 * Sample mean: $\bar{z} = v^T \bar{x}$
 * Sample variance: $s_z^2 = v^T Q v$
@@ -233,7 +233,7 @@ $$Q v_j = \lambda_j v_j$$
 
 
 
-**Theorem**: any eigenvector of $Q$ is a local maxima of the optimization problem
+**Theorem**: any local maximum of the optimization problem is an eigenvector of $Q$:
 
 $$\operatorname*{max}_v v^T Q v \quad \text{s.t} ||v|| = 1$$
 
@@ -266,6 +266,7 @@ $$z_j = X v_j, \quad z_k = X v_k \rightarrow Cov(z_j, z_k) = 0 \quad (j \neq k)$
  
 ::: 
 
+<!--
 ### Recall: FWL theorem
 
 In the context of linear regression, we saw:
@@ -282,6 +283,7 @@ If we would repeat our linear regression lab on PCA-transformed features, we wil
 But (unlike with original features) each PC will have the same coefficient on the multiple regression as it did on a simple regression.
 
 :::
+-->
 
 \newpage
 
@@ -292,19 +294,19 @@ Given data $\widetilde{x}_i$, $i=1, \ldots, N$, and PCs $v_1, \ldots, v_p$, we c
 
 $$\widetilde{x}_i = \sum_{j=1}^p (v_j^T \widetilde{x}_i) v_j $$
 
-or we can approximate with *first* $d < p$ coefficients: 
+or we can approximate with *first* $p' < p$ coefficients: 
 
-$$\hat{x}_i = \sum_{j=1}^d (v_j^T \widetilde{x}_i) v_j$$
+$$\hat{x}_i = \sum_{j=1}^{p'} (v_j^T \widetilde{x}_i) v_j$$
 
 ### Average approximation error
 
 For sample $i$, error is:
 
-$$\widetilde{x}_i - \hat{x}_i = \sum_{j=d+1}^p (v_j^T \widetilde{x}_i) v_j$$
+$$\widetilde{x}_i - \hat{x}_i = \sum_{j=p'+1}^p (v_j^T \widetilde{x}_i) v_j$$
 
-which, on average, is sum of smallest $p-d$ eigenvalues:
+which, on average, is sum of smallest $p-p'$ eigenvalues:
 
-$$\frac{1}{N} \sum_{i=1}^N ||\widetilde{x}_i - \hat{x}_i||^2 = \sum_{j=d+1}^p \lambda_j$$
+$$\frac{1}{N} \sum_{i=1}^N ||\widetilde{x}_i - \hat{x}_i||^2 = \sum_{j=p'+1}^p \lambda_j$$
 
 
 ::: notes
@@ -319,17 +321,11 @@ The projection onto the first principal components carries the most information;
 
 ### Proportion of variance explained
 
-The *proportion of variance* explained by $d$ PCs is:
+The *proportion of variance* explained by $p'$ PCs is:
 
-$$PoV(d) = \frac{\sum_{j=1}^d \lambda_j} {\sum_{j=1}^p \lambda_j }$$
+$$PoV(p') = \frac{\sum_{j=1}^{p'} \lambda_j} {\sum_{j=1}^p \lambda_j }$$
 
-where the denominator is variance of projected data:  $\frac{1}{N} \sum_{i=1}^N ||\widetilde{x}_i||^2 = \sum_{j=1}^p \lambda_j$
-
-::: notes
-
-If we would repeat our linear regression lab on PCA-transformed features, we will see the same R2 score on a multiple regression (no loss of information!), but each PC will have the same coefficient on the multiple regression as it did on a simple regression.
-
-:::
+where the denominator is total variance of the data:  $\frac{1}{N} \sum_{i=1}^N ||\widetilde{x}_i||^2 = \sum_{j=1}^p \lambda_j$
 
 
 <!--
@@ -389,7 +385,7 @@ Note: in practice, we compute PCA using singular value decomposition (SVD) which
 * Given $N \times d$ data matrix ${X}$ where each row is a sample $x_n$
 
 * **Problem**: Group data into $K$ clusters
-* More formally: Assign $\sigma_n = \{1, \ldots, K\}$ cluster label for each sample
+* More formally: Assign $\sigma_n \in \{1, \ldots, K\}$ cluster label for each sample
 * Samples in same cluster should be close: $||x_n - x_m||$ is small when $\sigma_n = \sigma_m$
 
 
@@ -417,7 +413,7 @@ Start with random (?) guesses for each $\mu_i$. Then, iteratively:
 $$\sigma_n = \operatorname*{argmin}_i ||x_n - \mu_i||^2$$
 
 
-* Update mean of each cluster (centroid rule): for every $i$, $u_i$ is  average of $x_n$ in $C_i$ 
+* Update mean of each cluster (centroid rule): for every $i$, $\mu_i$ is  average of $x_n$ in $C_i$ 
 
 
 (Sensitive to initial conditions!)
@@ -495,8 +491,8 @@ An *autoencoder* is a learner that includes:
 
 ### K-means as an autoencoder (2)
 
-* Let $X\in \mathbb{R}^{n\times d}$ be the data matrix containing $n$ $d$-dimensional data points. 
-* Let $Z$ be a $n\times k$ matrix (if $k$ clusters) where each entry is all zeros, except for one 1
+* Let $X\in \mathbb{R}^{N\times d}$ be the data matrix containing $N$ $d$-dimensional data points. 
+* Let $Z$ be a $N\times k$ matrix (if $k$ clusters) where each row is all zeros, except for one 1
 * Let $D$ be a $k\times d$ matrix of cluster centers.
 
 ### K-means as an autoencoder (3)
@@ -507,15 +503,15 @@ An *autoencoder* is a learner that includes:
 $$X\approx \hat{X} = ZD$$
 
 :::notes
-Note: $Z$ was $n \times k$, $D$ was $k \times d$, so $ZD$ will be $n \times d$.
+Note: $Z$ was $N \times k$, $D$ was $k \times d$, so $ZD$ will be $N \times d$.
 :::
 
 ### PCA as an autoencoder (1)
 
 
-* Let $X\in \mathbb{R}^{n\times d}$ be the (mean-removed) data matrix containg $n$ $d$-dimensional data points. 
+* Let $X\in \mathbb{R}^{N\times d}$ be the (mean-removed) data matrix containing $N$ $d$-dimensional data points. 
 * Let $V$ be a $d\times k$ matrix of $k$ eigenvectors with highest eigenvalues
-* $Z = XV$ is the $n \times k$ matrix of PCA projections
+* $Z = XV$ is the $N \times k$ matrix of PCA projections
 * Then $X\approx \hat{X} = ZV^T$
 
 
@@ -542,7 +538,7 @@ Note: $Z$ was $n \times k$, $D$ was $k \times d$, so $ZD$ will be $n \times d$.
 
 ![Neural autoencoder.](../images/10-neural-autoencoder.png){ width=50% }
 
-What should the architecture of the network be? We want to make sure it doesn't just learn the identify function - we need it to learn a useful 
+What should the architecture of the network be? We want to make sure it doesn't just learn the identity function - we need it to learn a useful representation.
 
 :::
 
@@ -634,8 +630,8 @@ We learned how to represent a document as a vector of counts:
 This is a sum of one-hot encodings of token IDs in the document. But it's not a great representation:
 
 * very high-dimensional, sparse
-* cannot generalize to new words not in training set (cannot recognize that )
-* no "similarlity" - model would have to learn same pattern for every synonym 
+* cannot generalize to new words not in training set
+* no "similarity" - model would have to learn same pattern for every synonym 
 
 :::
 
@@ -724,7 +720,7 @@ Generator:
 
 Discriminator: 
 
-* takes samples $x$ drawn from $p_\text{data}$ as input, 
+* takes samples $x$ drawn from $p_\text{data}$ and generated samples $G_\theta(z)$ as input, 
 * produces classification $y$ (1=real, 0=fake), 
 * learns parameters $\phi$.
 
