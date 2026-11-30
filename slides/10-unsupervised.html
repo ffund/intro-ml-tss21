@@ -29,25 +29,84 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="reveal.js-master/dist/theme/white.css" id="theme">
+  <link rel="stylesheet" href="reveal.js-master/dist/theme/myplanet.css" id="theme">
+  <style>
+    /* pandoc's default template sets div.column{overflow-x: auto}, which adds scroll bars */
+    .reveal div.column { overflow: visible !important; }
+    .reveal div.column img { max-width: 100%; }
+  </style>
+  <script>
+  new MutationObserver(function(mutations, observer) {
+    var target = document.querySelector('#title-slide, .title-slide');
+    if (target && !target.hasAttribute('data-background-color')) {
+      target.setAttribute('data-background-color', '#57068c');
+      observer.disconnect();
+    }
+  }).observe(document.documentElement, {childList: true, subtree: true});
+
+  window.addEventListener('load', function() {
+    var maximumFontSize = 40;
+    var minimumFontSize = 20;
+
+    function fitSlide(slide) {
+      if (!slide || slide.classList.contains('stack')) return;
+
+      var canvas = slide.parentElement;
+      slide.style.fontSize = maximumFontSize + 'px';
+
+      for (var size = maximumFontSize; size > minimumFontSize; size--) {
+        if (slide.scrollHeight <= canvas.clientHeight &&
+            slide.scrollWidth <= canvas.clientWidth) break;
+        slide.style.fontSize = (size - 1) + 'px';
+      }
+
+      Reveal.layout();
+    }
+
+    function fitCurrentSlide(event) {
+      var slide = event && event.currentSlide || Reveal.getCurrentSlide();
+      requestAnimationFrame(function() { fitSlide(slide); });
+    }
+
+    Reveal.on('ready', fitCurrentSlide);
+    Reveal.on('slidechanged', fitCurrentSlide);
+
+    if (Reveal.isReady()) fitCurrentSlide();
+    if (document.fonts) document.fonts.ready.then(fitCurrentSlide);
+    if (window.MathJax && MathJax.Hub) MathJax.Hub.Queue(fitCurrentSlide);
+  });
+  </script>
+  <link rel="stylesheet" href="reveal.js-master/plugin/chalkboard/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 <body>
   <div class="reveal">
     <div class="slides">
 
-<section id="title-slide">
+<section id="title-slide" class="poll-title-slide">
   <h1 class="title">Unsupervised and self-supervised learning</h1>
   <p class="author">Fraida Fund</p>
+
+<div class="poll-title-content">
+  <img class="poll-title-qr" src="../images/polleverywhere-ffund.png" alt="QR code for PollEv.com/ffund">
+  <div class="poll-title-copy">
+    <div class="poll-title-prompt">Open on your phone/laptop:</div>
+    <div class="poll-title-url"><a href="https://pollev.com/ffund" target="_blank" rel="noopener">PollEv.com/ffund</a></div>
+    <div class="poll-title-instructions">In the &quot;Name&quot; field put your<br>net ID (e.g. ff524) and<br>&quot;Continue&quot;.</div>
+  </div>
+</div>
 </section>
 
 <section>
-<section id="unsupervised-learning" class="title-slide slide level2">
-<h2>Unsupervised learning</h2>
+<section id="unsupervised-learning" class="title-slide slide level2"
+data-background-color="#ab82c5">
+<h2 data-background-color="#ab82c5">Unsupervised learning</h2>
 
 </section>
-<section id="the-basic-supervised-learning-problem"
-class="slide level3">
-<h3>The basic supervised learning problem</h3>
+<section id="the-basic-supervised-learning-problem" class="slide level3"
+data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">The basic supervised learning
+problem</h3>
 <p>Given a <strong>sample</strong> with a vector of
 <strong>features</strong></p>
 <p><span class="math display">\[\mathbf{x} = (x_1, x_2,...,
@@ -69,8 +128,9 @@ problem.</figcaption>
 </aside>
 </section>
 <section id="the-basic-unsupervised-learning-problem"
-class="slide level3">
-<h3>The basic unsupervised learning problem</h3>
+class="slide level3" data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">The basic unsupervised learning
+problem</h3>
 <p>Given a <strong>sample</strong> with a vector of
 <strong>features</strong></p>
 <p><span class="math display">\[\mathbf{x} = (x_1, x_2,...,
@@ -96,16 +156,17 @@ the data?</p>
 </ul>
 <figure>
 <img data-src="../images/10-unsupervised-examples.png"
-style="width:100.0%" alt="Unupervised learning problems." />
-<figcaption aria-hidden="true">Unupervised learning
+style="width:100.0%" alt="Unsupervised learning problems." />
+<figcaption aria-hidden="true">Unsupervised learning
 problems.</figcaption>
 </figure>
 </aside>
 </section></section>
 <section>
 <section id="dimensionality-reduction-with-pca"
-class="title-slide slide level2">
-<h2>Dimensionality reduction with PCA</h2>
+class="title-slide slide level2" data-background-color="#ab82c5">
+<h2 data-background-color="#ab82c5">Dimensionality reduction with
+PCA</h2>
 <aside class="notes">
 <p>Why?</p>
 <ul>
@@ -115,8 +176,10 @@ class="title-slide slide level2">
 </ul>
 </aside>
 </section>
-<section id="dimensionality-reduction-problem" class="slide level3">
-<h3>Dimensionality reduction problem</h3>
+<section id="dimensionality-reduction-problem" class="slide level3"
+data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">Dimensionality reduction
+problem</h3>
 <ul>
 <li>Given <span class="math inline">\(N \times p\)</span> data matrix
 <span class="math inline">\({X}\)</span> where each row is a sample
@@ -127,8 +190,9 @@ p\)</span></li>
 </ul>
 </section>
 <section id="dimensionality-reduction-with-pca-vs-feature-selection"
-class="slide level3">
-<h3>Dimensionality reduction with PCA vs feature selection</h3>
+class="slide level3" data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">Dimensionality reduction with PCA vs
+feature selection</h3>
 <p>Previous feature selection:</p>
 <ul>
 <li>Choose subset of existing features</li>
@@ -146,8 +210,9 @@ project the data onto a new feature space.</figcaption>
 </figure>
 </aside>
 </section>
-<section id="projections" class="slide level3">
-<h3>Projections</h3>
+<section id="projections" class="slide level3"
+data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">Projections</h3>
 <p>Given vectors <span class="math inline">\(z\)</span> and <span
 class="math inline">\(v\)</span>, <span
 class="math inline">\(\theta\)</span> is the angle between them.
@@ -173,8 +238,9 @@ class="math inline">\(v\)</span>.</figcaption>
 </figure>
 </aside>
 </section>
-<section id="pca-intution-1" class="slide level3">
-<h3>PCA intution (1)</h3>
+<section id="pca-intuition-1" class="slide level3"
+data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">PCA intuition (1)</h3>
 <figure>
 <img data-src="../images/pca-intuition-part1.png" style="width:60.0%"
 alt="Data with two features, on two axes. Data is centered." />
@@ -182,8 +248,9 @@ alt="Data with two features, on two axes. Data is centered." />
 is centered.</figcaption>
 </figure>
 </section>
-<section id="pca-intuition-2" class="slide level3">
-<h3>PCA intuition (2)</h3>
+<section id="pca-intuition-2" class="slide level3"
+data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">PCA intuition (2)</h3>
 <figure>
 <img data-src="../images/pca-animation.gif" style="width:60.0%"
 alt="Construct a new feature by drawing a line w_1 x_1 + w_2 x_2, and projecting data onto that line (red dots are projections). View animation here." />
@@ -194,8 +261,9 @@ href="https://stats.stackexchange.com/a/140579/41284">View animation
 here.</a></figcaption>
 </figure>
 </section>
-<section id="pca-intuition-3" class="slide level3">
-<h3>PCA intuition (3)</h3>
+<section id="pca-intuition-3" class="slide level3"
+data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">PCA intuition (3)</h3>
 <p>Project onto which line?</p>
 <ul>
 <li>Maximize average squared distance from the center to each red dot;
@@ -229,33 +297,37 @@ OR, you can think of it as: data variance = remaining variance + lost variance!
 -->
 </aside>
 </section>
-<section id="sample-covariance-matrix-1" class="slide level3">
-<h3>Sample covariance matrix (1)</h3>
+<section id="sample-covariance-matrix-1" class="slide level3"
+data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">Sample covariance matrix (1)</h3>
 <ul>
 <li>sample variance <span class="math inline">\(s_x^2 = \frac{1}{N}
 \sum_{i=1}^N (x_i - \bar{x}) ^2\)</span></li>
 <li>sample covariance <span class="math inline">\(s_{xy} = \frac{1}{N}
 \sum_{i=1}^N (x_i - \bar{x})(y_i - \bar{y})\)</span></li>
-<li><span class="math inline">\(\text{Cov}(x, y)\)</span> is a <span
+<li><span class="math inline">\(\text{Cov}(X)\)</span> is a <span
 class="math inline">\(p \times p\)</span> matrix <span
 class="math inline">\(Q\)</span> with components:</li>
 </ul>
 <p><span class="math display">\[ Q_{k,l} = \frac{1}{N} \sum_{i=1}^N
 (x_{ik} - \bar{x}_k)(x_{il} - \bar{x}_l)\]</span></p>
 <aside class="notes">
+<p>To compute the variance of a projection, we need the covariance
+matrix.</p>
 <p>Note: <span class="math inline">\(x\)</span> and <span
 class="math inline">\(y\)</span> in this notation are two different
 features, not a feature matrix and label.</p>
 <figure>
-<img data-src="../images/9-cov-matrix.png" style="width:35.0%"
+<img data-src="../images/9-cov-matrix.png" style="width:25.0%"
 alt="Illustration of covariance matrix." />
 <figcaption aria-hidden="true">Illustration of covariance
 matrix.</figcaption>
 </figure>
 </aside>
 </section>
-<section id="sample-covariance-matrix-2" class="slide level3">
-<h3>Sample covariance matrix (2)</h3>
+<section id="sample-covariance-matrix-2" class="slide level3"
+data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">Sample covariance matrix (2)</h3>
 <p>Let <span class="math inline">\(\widetilde{X}\)</span> be the data
 matrix with sample mean removed, row <span
 class="math inline">\(\widetilde{x}_i = x_i - \bar{x}\)</span></p>
@@ -264,10 +336,11 @@ class="math inline">\(\widetilde{x}_i = x_i - \bar{x}\)</span></p>
 \widetilde{X}\]</span></p>
 <p>(compute covariance matrix by matrix product!)</p>
 </section>
-<section id="directional-variance" class="slide level3">
-<h3>Directional variance</h3>
+<section id="directional-variance" class="slide level3"
+data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">Directional variance</h3>
 <p>Projection onto a unit vector <span class="math inline">\(v\)</span>:
-<span class="math inline">\(z_i= (v^T \widetilde{x}_i) v\)</span></p>
+<span class="math inline">\(z_i= v^T x_i\)</span></p>
 <ul>
 <li>Sample mean: <span class="math inline">\(\bar{z} = v^T
 \bar{x}\)</span></li>
@@ -275,10 +348,10 @@ class="math inline">\(\widetilde{x}_i = x_i - \bar{x}\)</span></p>
 v\)</span></li>
 </ul>
 <aside class="notes">
-<p>Now we have these mean-removed rows of data, and we want to project
-each row onto some vector <span class="math inline">\(v\)</span>, where
-<span class="math inline">\(z\)</span> is the projection of <span
-class="math inline">\(\widetilde{x}_i\)</span> onto <span
+<p>Now we want to project each row of data onto some vector <span
+class="math inline">\(v\)</span>, where <span
+class="math inline">\(z_i\)</span> is the (scalar) projection of <span
+class="math inline">\(x_i\)</span> onto <span
 class="math inline">\(v\)</span>. And we want to choose <span
 class="math inline">\(v\)</span> to maximize the variance of <span
 class="math inline">\(z\)</span>, <span
@@ -288,8 +361,10 @@ the projection of the row onto <span
 class="math inline">\(v\)</span>.</p>
 </aside>
 </section>
-<section id="maximizing-directional-variance-1" class="slide level3">
-<h3>Maximizing directional variance (1)</h3>
+<section id="maximizing-directional-variance-1" class="slide level3"
+data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">Maximizing directional variance
+(1)</h3>
 <p>Given data <span class="math inline">\(\widetilde{x}_i\)</span>, what
 directions of unit vector <span class="math inline">\(v\)</span> (<span
 class="math inline">\(||v|| = 1\)</span>) maximizes the variance of
@@ -297,6 +372,22 @@ projection along direction of <span
 class="math inline">\(v\)</span>?</p>
 <p><span class="math display">\[\operatorname*{max}_v v^T Q v \quad
 \text{s.t} ||v|| = 1\]</span></p>
+</section>
+<section id="maximizing-directional-variance-2" class="slide level3"
+data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">Maximizing directional variance
+(2)</h3>
+<p>Let <span class="math inline">\(v_1, \ldots, v_p\)</span> be
+<em>eigenvectors</em> of <span class="math inline">\(Q\)</span> (there
+are <span class="math inline">\(p\)</span>):</p>
+<p><span class="math display">\[Q v_j = \lambda_j v_j\]</span></p>
+<ul>
+<li>Sort them in descending order: <span class="math inline">\(\lambda_1
+\geq \lambda_2 \geq \cdots \lambda_p\)</span>.</li>
+<li>The largest one is the vector that maximizes directional variance,
+the next is direction of second most variance, etc.</li>
+<li>These eigenvectors are the <em>principal components</em> (PCs).</li>
+</ul>
 <aside class="notes">
 <p>Important note:</p>
 <ul>
@@ -310,35 +401,19 @@ class="math inline">\(p\)</span> eigenvectors.</li>
 <li>the eigenvectors are orthogonal.</li>
 </ul>
 <figure>
-<img data-src="../images/9-eigen.png" style="width:35.0%"
+<img data-src="../images/9-eigen.png" style="width:25.0%"
 alt="Eigenvectors and eigenvalues." />
 <figcaption aria-hidden="true">Eigenvectors and
 eigenvalues.</figcaption>
 </figure>
-</aside>
-</section>
-<section id="maximizing-directional-variance-2" class="slide level3">
-<h3>Maximizing directional variance (2)</h3>
-<p>Let <span class="math inline">\(v_1, \ldots, v_p\)</span> be
-<em>eigenvectors</em> of <span class="math inline">\(Q\)</span> (there
-are <span class="math inline">\(p\)</span>):</p>
-<p><span class="math display">\[Q v_j = \lambda_j v_j\]</span></p>
-<ul>
-<li>Sort them in descending order: <span class="math inline">\(\lambda_1
-\geq \lambda_2 \geq \cdots \lambda_p\)</span>.</li>
-<li>The largest one is the vector that maximizes directional variance,
-the next is direction of second most variance, etc.</li>
-</ul>
-<aside class="notes">
-<p><strong>Theorem</strong>: any eigenvector of <span
-class="math inline">\(Q\)</span> is a local maxima of the optimization
-problem</p>
+<p><strong>Theorem</strong>: any local maximum of the optimization
+problem is an eigenvector of <span class="math inline">\(Q\)</span>:</p>
 <p><span class="math display">\[\operatorname*{max}_v v^T Q v \quad
 \text{s.t} ||v|| = 1\]</span></p>
 <p><strong>Proof</strong>: Define the Lagrangian,</p>
 <p><span class="math display">\[L(v, \lambda) = v^T Qv - \lambda [ ||
 v||^2 -1]\]</span></p>
-<p>At any local maxima,</p>
+<p>At any local maximum,</p>
 <p><span class="math display">\[\frac{\partial L}{\partial v} = 0
 \implies Qv - \lambda v = 0\]</span></p>
 <p>Therefore, <span class="math inline">\(v\)</span> is an eigenvector
@@ -348,9 +423,25 @@ href="https://www.stat.cmu.edu/~cshalizi/uADA/15/lectures/17.pdf">this
 set of notes</a> by Cosma Shalizi at CMU.</p>
 </aside>
 </section>
+<section id="pca-intuition-4" class="slide level3"
+data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">PCA intuition (4)</h3>
+<figure>
+<img data-src="../images/pca-animation.gif" style="width:50.0%"
+alt="Gray and black lines form a rotating coordinate frame. When variance of projection is maximized, the black line points in direction of first eigenvector of covariance matrix (direction of maximum variance), and grey line points toward second eigenvector (direction of second-most variance). View animation here." />
+<figcaption aria-hidden="true">Gray and black lines form a rotating
+coordinate frame. When variance of projection is maximized, the black
+line points in direction of first eigenvector of covariance matrix
+(direction of maximum variance), and grey line points toward second
+eigenvector (direction of second-most variance). <a
+href="https://stats.stackexchange.com/a/140579/41284">View animation
+here.</a></figcaption>
+</figure>
+</section>
 <section id="projections-onto-eigenvectors-uncorrelated-features"
-class="slide level3">
-<h3>Projections onto eigenvectors: uncorrelated features</h3>
+class="slide level3" data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">Projections onto eigenvectors:
+uncorrelated features</h3>
 <ul>
 <li>Eigenvectors are orthogonal: <span class="math inline">\(v_j^T v_k =
 0\)</span> if <span class="math inline">\(j \neq k\)</span></li>
@@ -360,34 +451,32 @@ uncorrelated:</li>
 <p><span class="math display">\[z_j = X v_j, \quad z_k = X v_k
 \rightarrow Cov(z_j, z_k) = 0 \quad (j \neq k)\]</span></p>
 <aside class="notes">
-<p>These projections are called the <em>principal components</em>, and
-we use them to approximate the data.</p>
+<p>These projections <span class="math inline">\(z_j\)</span> (sometimes
+called <em>PC scores</em>) are the new features, and we use them to
+approximate the data.</p>
 </aside>
+<!--
+### Recall: FWL theorem
+
+In the context of linear regression, we saw:
+
+* a feature may have some independent explanatory power,
+* and some shared explanatory power
+
+and the shared explanatory power came from the relationship *between* features, it exists before we even look at the target variable. PCA restructures data so there is no more relationship between features.
+
+::: notes
+
+If we would repeat our linear regression lab on PCA-transformed features, we will see the same R2 score on a multiple regression (no loss of information if we keep all PCs!) Linear regression is invariant to full rank linear transformation of the data, and that's what PCA is.
+
+But (unlike with original features) each PC will have the same coefficient on the multiple regression as it did on a simple regression.
+
+:::
+-->
 </section>
-<section id="recall-fwl-theorem" class="slide level3">
-<h3>Recall: FWL theorem</h3>
-<p>In the context of linear regression, we saw:</p>
-<ul>
-<li>a feature may have some independent explanatory power,</li>
-<li>and some shared explanatory power</li>
-</ul>
-<p>and the shared explanatory power came from the relationship
-<em>between</em> features, it exists before we even look at the target
-variable. PCA restructures data so there is no more relationship between
-features.</p>
-<aside class="notes">
-<p>If we would repeat our linear regression lab on PCA-transformed
-features, we will see the same R2 score on a multiple regression (no
-loss of information if we keep all PCs!) Linear regression is invariant
-to full rank linear transformation of the data, and that’s what PCA
-is.</p>
-<p>But (unlike with original features) each PC will have the same
-coefficient on the multiple regression as it did on a simple
-regression.</p>
-</aside>
-</section>
-<section id="approximating-data" class="slide level3">
-<h3>Approximating data</h3>
+<section id="approximating-data" class="slide level3"
+data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">Approximating data</h3>
 <p>Given data <span class="math inline">\(\widetilde{x}_i\)</span>,
 <span class="math inline">\(i=1, \ldots, N\)</span>, and PCs <span
 class="math inline">\(v_1, \ldots, v_p\)</span>, we can project +
@@ -395,42 +484,43 @@ exactly reconstruct the data:</p>
 <p><span class="math display">\[\widetilde{x}_i = \sum_{j=1}^p (v_j^T
 \widetilde{x}_i) v_j \]</span></p>
 <p>or we can approximate with <em>first</em> <span
-class="math inline">\(d &lt; p\)</span> coefficients:</p>
-<p><span class="math display">\[\hat{x}_i = \sum_{j=1}^d (v_j^T
+class="math inline">\(p&#39; &lt; p\)</span> coefficients:</p>
+<p><span class="math display">\[\hat{x}_i = \sum_{j=1}^{p&#39;} (v_j^T
 \widetilde{x}_i) v_j\]</span></p>
 </section>
-<section id="average-approximation-error" class="slide level3">
-<h3>Average approximation error</h3>
+<section id="average-approximation-error" class="slide level3"
+data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">Average approximation error</h3>
 <p>For sample <span class="math inline">\(i\)</span>, error is:</p>
 <p><span class="math display">\[\widetilde{x}_i - \hat{x}_i =
-\sum_{j=d+1}^p (v_j^T \widetilde{x}_i) v_j\]</span></p>
+\sum_{j=p&#39;+1}^p (v_j^T \widetilde{x}_i) v_j\]</span></p>
 <p>which, on average, is sum of smallest <span
-class="math inline">\(p-d\)</span> eigenvalues:</p>
+class="math inline">\(p-p&#39;\)</span> eigenvalues:</p>
 <p><span class="math display">\[\frac{1}{N} \sum_{i=1}^N
-||\widetilde{x}_i - \hat{x}_i||^2 = \sum_{j=d+1}^p
+||\widetilde{x}_i - \hat{x}_i||^2 = \sum_{j=p&#39;+1}^p
 \lambda_j\]</span></p>
 <aside class="notes">
 <p>The projection onto the first principal components carries the most
 information; the projection onto the last principal components carries
 the least. So the error due to missing the last PCs is small!</p>
+<p>This is the second objective from “PCA intuition (3)”: total variance
+= variance kept (largest eigenvalues) + reconstruction error (smallest
+eigenvalues). So maximizing variance of the projection and minimizing
+reconstruction error give the same PCs.</p>
 </aside>
 <!-- see page 14 of https://www.dcs.bbk.ac.uk/~ale/dsta/dsta-7/zaki-data_mining_and_analysis-ch7.pdf -->
 </section>
-<section id="proportion-of-variance-explained" class="slide level3">
-<h3>Proportion of variance explained</h3>
+<section id="proportion-of-variance-explained" class="slide level3"
+data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">Proportion of variance
+explained</h3>
 <p>The <em>proportion of variance</em> explained by <span
-class="math inline">\(d\)</span> PCs is:</p>
-<p><span class="math display">\[PoV(d) = \frac{\sum_{j=1}^d \lambda_j}
-{\sum_{j=1}^p \lambda_j }\]</span></p>
-<p>where the denominator is variance of projected data: <span
+class="math inline">\(p&#39;\)</span> PCs is:</p>
+<p><span class="math display">\[PoV(p&#39;) = \frac{\sum_{j=1}^{p&#39;}
+\lambda_j} {\sum_{j=1}^p \lambda_j }\]</span></p>
+<p>where the denominator is total variance of the data: <span
 class="math inline">\(\frac{1}{N} \sum_{i=1}^N ||\widetilde{x}_i||^2 =
 \sum_{j=1}^p \lambda_j\)</span></p>
-<aside class="notes">
-<p>If we would repeat our linear regression lab on PCA-transformed
-features, we will see the same R2 score on a multiple regression (no
-loss of information!), but each PC will have the same coefficient on the
-multiple regression as it did on a simple regression.</p>
-</aside>
 <!--
 
 ### PCA demo
@@ -444,23 +534,9 @@ Excellent set of notes on the topic: [Link](https://www.stat.cmu.edu/~cshalizi/u
 
 -->
 </section>
-<section id="pca-intuition-4" class="slide level3">
-<h3>PCA intuition (4)</h3>
-<figure>
-<img data-src="../images/pca-animation.gif" style="width:50.0%"
-alt="In the animation, gray and black lines form a rotating coordinate frame. When variance of projection is maximized, the black line points in direction of first eigenvector of covariance matrix (direction of maximum variance of the data), and grey line points toward second eigenvector (direction of second-most variance of the data). View animation here." />
-<figcaption aria-hidden="true">In the animation, gray and black lines
-form a rotating coordinate frame. When variance of projection is
-maximized, the black line points in direction of first eigenvector of
-covariance matrix (direction of maximum variance of the data), and grey
-line points toward second eigenvector (direction of second-most variance
-of the data). <a
-href="https://stats.stackexchange.com/a/140579/41284">View animation
-here.</a></figcaption>
-</figure>
-</section>
-<section id="pca-in-summary" class="slide level3">
-<h3>PCA in summary</h3>
+<section id="pca-in-summary" class="slide level3"
+data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">PCA in summary</h3>
 <p>Given high-dimensional data,</p>
 <ol type="1">
 <li>Center data (remove mean)</li>
@@ -484,27 +560,30 @@ alt="PCA summary." />
 </aside>
 </section></section>
 <section>
-<section id="clustering" class="title-slide slide level2">
-<h2>Clustering</h2>
+<section id="clustering" class="title-slide slide level2"
+data-background-color="#ab82c5">
+<h2 data-background-color="#ab82c5">Clustering</h2>
 
 </section>
-<section id="clustering-problem" class="slide level3">
-<h3>Clustering problem</h3>
+<section id="clustering-problem" class="slide level3"
+data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">Clustering problem</h3>
 <ul>
 <li><p>Given <span class="math inline">\(N \times d\)</span> data matrix
 <span class="math inline">\({X}\)</span> where each row is a sample
 <span class="math inline">\(x_n\)</span></p></li>
 <li><p><strong>Problem</strong>: Group data into <span
 class="math inline">\(K\)</span> clusters</p></li>
-<li><p>More formally: Assign <span class="math inline">\(\sigma_n = \{1,
-\ldots, K\}\)</span> cluster label for each sample</p></li>
+<li><p>More formally: Assign <span class="math inline">\(\sigma_n \in
+\{1, \ldots, K\}\)</span> cluster label for each sample</p></li>
 <li><p>Samples in same cluster should be close: <span
 class="math inline">\(||x_n - x_m||\)</span> is small when <span
 class="math inline">\(\sigma_n = \sigma_m\)</span></p></li>
 </ul>
 </section>
-<section id="k-means-clustering" class="slide level3">
-<h3>K-means clustering</h3>
+<section id="k-means-clustering" class="slide level3"
+data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">K-means clustering</h3>
 <p>We want to minimize</p>
 <p><span class="math display">\[J = \sum_{i=1}^K \sum_{n \in C_i} \lVert
 x_n - \mu_i \rVert^2\]</span></p>
@@ -522,8 +601,9 @@ class="math inline">\(i\)</span></li>
 ![Clustering objective.](../images/10-clustering-objective.png){ width=70% }
 -->
 </section>
-<section id="k-means-algorithm" class="slide level3">
-<h3>K-means algorithm</h3>
+<section id="k-means-algorithm" class="slide level3"
+data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">K-means algorithm</h3>
 <p>Start with random (?) guesses for each <span
 class="math inline">\(\mu_i\)</span>. Then, iteratively:</p>
 <ul>
@@ -535,7 +615,7 @@ class="math inline">\(n\)</span>,</li>
 <ul>
 <li>Update mean of each cluster (centroid rule): for every <span
 class="math inline">\(i\)</span>, <span
-class="math inline">\(u_i\)</span> is average of <span
+class="math inline">\(\mu_i\)</span> is average of <span
 class="math inline">\(x_n\)</span> in <span
 class="math inline">\(C_i\)</span></li>
 </ul>
@@ -558,8 +638,9 @@ probabilities of belonging.</li>
 </ul>
 </aside>
 </section>
-<section id="k-means-visualization" class="slide level3">
-<h3>K-means visualization</h3>
+<section id="k-means-visualization" class="slide level3"
+data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">K-means visualization</h3>
 <figure>
 <img data-src="../images/kmeansViz.png" style="width:70.0%"
 alt="Visualization of k-means clustering." />
@@ -567,8 +648,9 @@ alt="Visualization of k-means clustering." />
 clustering.</figcaption>
 </figure>
 </section>
-<section id="k-means-summary" class="slide level3">
-<h3>K-means summary</h3>
+<section id="k-means-summary" class="slide level3"
+data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">K-means summary</h3>
 <aside class="notes">
 <figure>
 <img data-src="../images/10-clustering-summary.png" style="width:80.0%"
@@ -597,13 +679,15 @@ This week: deep unsupervised learning
 </section></section>
 <section>
 <section id="dimensionality-reduction-with-deep-learning"
-class="title-slide slide level2">
-<h2>Dimensionality reduction with deep learning</h2>
+class="title-slide slide level2" data-background-color="#ab82c5">
+<h2 data-background-color="#ab82c5">Dimensionality reduction with deep
+learning</h2>
 
 </section>
 <section id="dimensionality-reduction-using-an-autoencoder"
-class="slide level3">
-<h3>Dimensionality reduction using an autoencoder</h3>
+class="slide level3" data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">Dimensionality reduction using an
+autoencoder</h3>
 <p>An <em>autoencoder</em> is a learner that includes:</p>
 <ul>
 <li>Encoder: produces a representation of input, <span
@@ -621,30 +705,33 @@ alt="Autoencoder." />
 </figure>
 </aside>
 </section>
-<section id="k-means-as-an-autoencoder-1" class="slide level3">
-<h3>K-means as an autoencoder (1)</h3>
+<section id="k-means-as-an-autoencoder-1" class="slide level3"
+data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">K-means as an autoencoder (1)</h3>
 <ul>
 <li>Encoder: map each data point to one of <span
 class="math inline">\(K\)</span> clusters</li>
 <li>Decoder: “reconstruct” data point as center of its cluster</li>
 </ul>
 </section>
-<section id="k-means-as-an-autoencoder-2" class="slide level3">
-<h3>K-means as an autoencoder (2)</h3>
+<section id="k-means-as-an-autoencoder-2" class="slide level3"
+data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">K-means as an autoencoder (2)</h3>
 <ul>
-<li>Let <span class="math inline">\(X\in \mathbb{R}^{n\times d}\)</span>
-be the data matrix containing <span class="math inline">\(n\)</span>
+<li>Let <span class="math inline">\(X\in \mathbb{R}^{N\times d}\)</span>
+be the data matrix containing <span class="math inline">\(N\)</span>
 <span class="math inline">\(d\)</span>-dimensional data points.</li>
 <li>Let <span class="math inline">\(Z\)</span> be a <span
-class="math inline">\(n\times k\)</span> matrix (if <span
-class="math inline">\(k\)</span> clusters) where each entry is all
-zeros, except for one 1</li>
+class="math inline">\(N\times k\)</span> matrix (if <span
+class="math inline">\(k\)</span> clusters) where each row is all zeros,
+except for one 1</li>
 <li>Let <span class="math inline">\(D\)</span> be a <span
 class="math inline">\(k\times d\)</span> matrix of cluster centers.</li>
 </ul>
 </section>
-<section id="k-means-as-an-autoencoder-3" class="slide level3">
-<h3>K-means as an autoencoder (3)</h3>
+<section id="k-means-as-an-autoencoder-3" class="slide level3"
+data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">K-means as an autoencoder (3)</h3>
 <ul>
 <li>Encoder performs mapping, expresses result as one-hot vector in
 <span class="math inline">\(Z\)</span>.</li>
@@ -653,39 +740,42 @@ class="math inline">\(k\times d\)</span> matrix of cluster centers.</li>
 <p><span class="math display">\[X\approx \hat{X} = ZD\]</span></p>
 <aside class="notes">
 <p>Note: <span class="math inline">\(Z\)</span> was <span
-class="math inline">\(n \times k\)</span>, <span
+class="math inline">\(N \times k\)</span>, <span
 class="math inline">\(D\)</span> was <span class="math inline">\(k
 \times d\)</span>, so <span class="math inline">\(ZD\)</span> will be
-<span class="math inline">\(n \times d\)</span>.</p>
+<span class="math inline">\(N \times d\)</span>.</p>
 </aside>
 </section>
-<section id="pca-as-an-autoencoder-1" class="slide level3">
-<h3>PCA as an autoencoder (1)</h3>
+<section id="pca-as-an-autoencoder-1" class="slide level3"
+data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">PCA as an autoencoder (1)</h3>
 <ul>
-<li>Let <span class="math inline">\(X\in \mathbb{R}^{n\times d}\)</span>
-be the (mean-removed) data matrix containg <span
-class="math inline">\(n\)</span> <span
+<li>Let <span class="math inline">\(X\in \mathbb{R}^{N\times d}\)</span>
+be the (mean-removed) data matrix containing <span
+class="math inline">\(N\)</span> <span
 class="math inline">\(d\)</span>-dimensional data points.</li>
 <li>Let <span class="math inline">\(V\)</span> be a <span
 class="math inline">\(d\times k\)</span> matrix of <span
 class="math inline">\(k\)</span> eigenvectors with highest
 eigenvalues</li>
 <li><span class="math inline">\(Z = XV\)</span> is the <span
-class="math inline">\(n \times k\)</span> matrix of PCA projections</li>
+class="math inline">\(N \times k\)</span> matrix of PCA projections</li>
 <li>Then <span class="math inline">\(X\approx \hat{X} =
 ZV^T\)</span></li>
 </ul>
 </section>
-<section id="pca-as-an-autoencoder-2" class="slide level3">
-<h3>PCA as an autoencoder (2)</h3>
+<section id="pca-as-an-autoencoder-2" class="slide level3"
+data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">PCA as an autoencoder (2)</h3>
 <ul>
 <li>Encoder: linear projection using <span
 class="math inline">\(k\)</span> best principal components</li>
 <li>Decoder: also linear projection</li>
 </ul>
 </section>
-<section id="limits-of-pca" class="slide level3">
-<h3>Limits of PCA</h3>
+<section id="limits-of-pca" class="slide level3"
+data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">Limits of PCA</h3>
 <ul>
 <li>PCA learns linear projection</li>
 <li>Neural network with non-linear activation function can learn complex
@@ -693,8 +783,9 @@ non-linear features</li>
 <li>Use neural network to do something like PCA?</li>
 </ul>
 </section>
-<section id="neural-autoencoder" class="slide level3">
-<h3>Neural autoencoder</h3>
+<section id="neural-autoencoder" class="slide level3"
+data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">Neural autoencoder</h3>
 <ul>
 <li>Neural network with <span class="math inline">\(d\)</span> inputs,
 <span class="math inline">\(d\)</span> outputs</li>
@@ -709,31 +800,43 @@ alt="Neural autoencoder." />
 <figcaption aria-hidden="true">Neural autoencoder.</figcaption>
 </figure>
 <p>What should the architecture of the network be? We want to make sure
-it doesn’t just learn the identify function - we need it to learn a
-useful</p>
+it doesn’t just learn the identity function - we need it to learn a
+useful representation.</p>
 </aside>
 </section>
-<section id="learning-a-useful-representation" class="slide level3">
-<h3>Learning a useful representation</h3>
+<section id="avoiding-the-identity-function" class="slide level3"
+data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">Avoiding the identity function</h3>
+<p>Make reconstruction harder, so the network must learn structure in
+the data:</p>
 <ul>
-<li>Undercomplete autoencoder: make latent dimension smaller than
-input</li>
-<li>Denoising: input <span class="math inline">\(\tilde{x} = x +
-\text{noise}\)</span>, target <span
-class="math inline">\(x\)</span></li>
-<li>Variational autoencoder: encoder outputs a distribution, latent
-vector sampled from it, and loss includes reconstruction + penalty
-enforcing smooth latent representation</li>
+<li>Limit the latent representation: fewer units
+(<em>undercomplete</em>), or few active units (<em>sparse</em>)</li>
+<li>Corrupt the input, target is the original: add noise
+(<em>denoising</em>), or hide part of it (<em>masked</em>)</li>
 </ul>
 <aside class="notes">
-<p>The bottleneck approach is less central in modern deep learning
-autoencoders — instead we rely more on regularization strategies like
-denoising or VAEs. (In the special case of a linear encoder/decoder and
-MSE loss, an undercomplete autoencoder reduces to PCA.)</p>
-<p>Denoising autoencoders are used to clean up inputs - e.g. remove
-noise from audio in a Zoom call.</p>
-<p>VAEs are used for generative modeling - e.g., creating new images by
-sampling from the latent space.</p>
+<p>(With a linear encoder/decoder and MSE loss, an undercomplete
+autoencoder learns the same <em>subspace</em> as PCA - the space spanned
+by the top principal components - but not necessarily the principal
+components themselves.)</p>
+<p>Uses of autoencoders:</p>
+<ul>
+<li><strong>Feature extraction</strong>: train the autoencoder, then use
+the encoder output as features for another task (e.g. masked
+autoencoders).</li>
+<li><strong>Denoising</strong>: clean up inputs, e.g. remove background
+noise from audio in a Zoom call.</li>
+<li><strong>Compression</strong>: e.g. a <em>variational
+autoencoder</em> (VAE) compresses images to a small latent
+representation; image generation models work in this latent space, and
+the VAE decoder turns the result into a full-size image.</li>
+<li><strong>Interpretability</strong>: train a <em>sparse</em>
+autoencoder (many latent units, but only a few active for each input) on
+the internal activations of a large model, e.g. an LLM. Each latent unit
+tends to match one human-understandable concept (e.g. “Python code”), so
+we can see which concepts the model uses.</li>
+</ul>
 </aside>
 <!-- 
 ### Overcomplete autoencoder
@@ -745,8 +848,7 @@ sampling from the latent space.</p>
 ![Is this network forced to learn a low-dimensional representation?](../images/undercomplete-autoencoder.svg){ width=30% }
 
 
-
-### Sparse autoencoder (2)
+### Sparse autoencoder
 
 Allow many hidden units, but for a given input, most of them must produce a very small activation.
 
@@ -756,7 +858,6 @@ Allow many hidden units, but for a given input, most of them must produce a very
 * **Undercomplete autoencoder**: uses entire network for each sample. Limits capacity to memorize, but also limits capacity to extract complex features.
 * **Sparse autoencoder**: different parts of network can "specialize" depending on input. Limits capacity to memorize, but can still extract complex features.
 
-
 -->
 <!--
 ### Autoencoder demo
@@ -765,8 +866,10 @@ Allow many hidden units, but for a given input, most of them must produce a very
 
 -->
 </section>
-<section id="example-reconstruction-of-faces" class="slide level3">
-<h3>Example: reconstruction of faces</h3>
+<section id="example-reconstruction-of-faces" class="slide level3"
+data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">Example: reconstruction of
+faces</h3>
 <figure>
 <img data-src="../images/autoencoder-vs-pca-science06.png"
 style="width:80.0%"
@@ -777,8 +880,9 @@ al “Reducing the dimensionality of data with neural networks”, Science,
 2006.</figcaption>
 </figure>
 </section>
-<section id="example-mnist-visualization" class="slide level3">
-<h3>Example: MNIST visualization</h3>
+<section id="example-mnist-visualization" class="slide level3"
+data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">Example: MNIST visualization</h3>
 <figure>
 <img data-src="../images/autoencoder-mnist.png" style="width:80.0%"
 alt="Image via Hinton et al “Reducing the dimensionality of data with neural networks”, Science, 2006." />
@@ -786,15 +890,54 @@ alt="Image via Hinton et al “Reducing the dimensionality of data with neural n
 dimensionality of data with neural networks”, Science,
 2006.</figcaption>
 </figure>
+</section>
+<section id="example-masked-autoencoder-1" class="slide level3"
+data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">Example: masked autoencoder (1)</h3>
+<figure>
+<img data-src="../images/10-mae-arch.png" style="width:70.0%"
+alt="Masked autoencoder architecture. Only the visible patches go through the encoder; the decoder reconstructs the full image. Image via He et al “Masked Autoencoders Are Scalable Vision Learners”, CVPR 2022." />
+<figcaption aria-hidden="true">Masked autoencoder architecture. Only the
+visible patches go through the encoder; the decoder reconstructs the
+full image. Image via He et al “Masked Autoencoders Are Scalable Vision
+Learners”, CVPR 2022.</figcaption>
+</figure>
+<aside class="notes">
+<p>A masked autoencoder hides a large fraction of the input (e.g. 75% of
+image patches) and is trained to reconstruct the missing parts. To do
+this well, it has to learn something about the <em>content</em> of the
+image - not just copy pixels. After training, the decoder is discarded,
+and the encoder is used as a feature extractor for other tasks
+(e.g. classification).</p>
+</aside>
+</section>
+<section id="example-masked-autoencoder-2" class="slide level3"
+data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">Example: masked autoencoder (2)</h3>
+<figure>
+<img data-src="../images/10-mae-samples.png" style="width:100.0%"
+alt="Masked image (left), reconstruction (middle), and original (right). 80% of the image patches are masked. Image via He et al, CVPR 2022." />
+<figcaption aria-hidden="true">Masked image (left), reconstruction
+(middle), and original (right). 80% of the image patches are masked.
+Image via He et al, CVPR 2022.</figcaption>
+</figure>
+<aside class="notes">
+<p><em>Self-supervised learning</em>: the label/target comes from the
+sample itself, then we train using a supervised loss function.</p>
+<p>The same idea is used to train some language models: mask some words
+in a sentence, and train the model to predict them.</p>
+</aside>
 </section></section>
 <section>
-<section id="word-embedding" class="title-slide slide level2">
-<h2>Word embedding</h2>
+<section id="word-embedding" class="title-slide slide level2"
+data-background-color="#ab82c5">
+<h2 data-background-color="#ab82c5">Word embedding</h2>
 
 </section>
 <section id="converting-text-to-numeric-representation"
-class="slide level3">
-<h3>Converting text to numeric representation</h3>
+class="slide level3" data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">Converting text to numeric
+representation</h3>
 <ul>
 <li><strong>Step 1</strong>: Split into tokens (e.g. word, partial
 words)</li>
@@ -805,8 +948,9 @@ words)</li>
 token 8 than token 300.</p>
 </aside>
 </section>
-<section id="bag-of-words-and-tfidf" class="slide level3">
-<h3>Bag of words and TF/IDF</h3>
+<section id="bag-of-words-and-tfidf" class="slide level3"
+data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">Bag of words and TF/IDF</h3>
 <p>We learned how to represent a document as a vector of counts:</p>
 <ul>
 <li><strong>Bag of Words</strong>: count how many times each word/token
@@ -818,16 +962,16 @@ appears</li>
 it’s not a great representation:</p>
 <ul>
 <li>very high-dimensional, sparse</li>
-<li>cannot generalize to new words not in training set (cannot recognize
-that )</li>
-<li>no “similarlity” - model would have to learn same pattern for every
+<li>cannot generalize to new words not in training set</li>
+<li>no “similarity” - model would have to learn same pattern for every
 synonym</li>
 </ul>
 </aside>
 </section>
 <section id="word-embedding-as-a-latent-representation"
-class="slide level3">
-<h3>Word embedding as a latent representation</h3>
+class="slide level3" data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">Word embedding as a latent
+representation</h3>
 <p>Representation that is:</p>
 <ul>
 <li>learned from data</li>
@@ -842,8 +986,9 @@ we don’t train it to reconstruct the input!</p>
 </aside>
 </section>
 <section id="training-a-word-embedding-model-using-context"
-class="slide level3">
-<h3>Training a word embedding model using context</h3>
+class="slide level3" data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">Training a word embedding model
+using context</h3>
 <ul>
 <li>CBOW: predict <em>center</em> word from <em>context</em></li>
 <li>Skip gram: predict <em>context</em> from <em>center</em> word</li>
@@ -870,8 +1015,9 @@ that cats and dogs are generally similar (and near one another in the
 latent space) then I can probably predict “dogs chase”</p>
 </aside>
 </section>
-<section id="other-domains" class="slide level3">
-<h3>Other domains</h3>
+<section id="other-domains" class="slide level3"
+data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">Other domains</h3>
 <aside class="notes">
 <p>Embeddings are everywhere! the key is to figure out how to train
 them.</p>
@@ -884,12 +1030,14 @@ negative</li>
 </aside>
 </section></section>
 <section>
-<section id="density-estimation" class="title-slide slide level2">
-<h2>Density estimation</h2>
+<section id="density-estimation" class="title-slide slide level2"
+data-background-color="#ab82c5">
+<h2 data-background-color="#ab82c5">Density estimation</h2>
 
 </section>
-<section id="types-of-density-estimation" class="slide level3">
-<h3>Types of density estimation</h3>
+<section id="types-of-density-estimation" class="slide level3"
+data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">Types of density estimation</h3>
 <ul>
 <li>Explicit: define and solve for density (then sample from it if you
 want)</li>
@@ -904,8 +1052,10 @@ Given a set of data instances $X$ and a set of labels $y$,
 * Discriminative models capture the conditional probability $p(y | X)$
 -->
 </section>
-<section id="gan-generative-adversarial-networks" class="slide level3">
-<h3>GAN: Generative adversarial networks</h3>
+<section id="gan-generative-adversarial-networks" class="slide level3"
+data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">GAN: Generative adversarial
+networks</h3>
 <ul>
 <li>From <a href="https://arxiv.org/abs/1406.2661">Goodfellow et al
 2014</a></li>
@@ -913,8 +1063,9 @@ Given a set of data instances $X$ and a set of labels $y$,
 training data, generate new samples from same distribution</li>
 </ul>
 </section>
-<section id="gan-basic-idea-1" class="slide level3">
-<h3>GAN: basic idea (1)</h3>
+<section id="gan-basic-idea-1" class="slide level3"
+data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">GAN: basic idea (1)</h3>
 <p>Two neural networks play a “game”:</p>
 <p>Generator:</p>
 <ul>
@@ -925,19 +1076,22 @@ they are real,</li>
 <li>learns parameters <span class="math inline">\(\theta\)</span>.</li>
 </ul>
 </section>
-<section id="gan-basic-idea-2" class="slide level3">
-<h3>GAN: basic idea (2)</h3>
+<section id="gan-basic-idea-2" class="slide level3"
+data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">GAN: basic idea (2)</h3>
 <p>Discriminator:</p>
 <ul>
 <li>takes samples <span class="math inline">\(x\)</span> drawn from
-<span class="math inline">\(p_\text{data}\)</span> as input,</li>
+<span class="math inline">\(p_\text{data}\)</span> and generated samples
+<span class="math inline">\(G_\theta(z)\)</span> as input,</li>
 <li>produces classification <span class="math inline">\(y\)</span>
 (1=real, 0=fake),</li>
 <li>learns parameters <span class="math inline">\(\phi\)</span>.</li>
 </ul>
 </section>
-<section id="discriminator-loss-function-1" class="slide level3">
-<h3>Discriminator loss function (1)</h3>
+<section id="discriminator-loss-function-1" class="slide level3"
+data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">Discriminator loss function (1)</h3>
 <p>Discriminator wants to update its parameters <span
 class="math inline">\(\phi\)</span> so</p>
 <ul>
@@ -947,24 +1101,27 @@ data) is close to 1</li>
 for generated data) is close to 0</li>
 </ul>
 </section>
-<section id="discriminator-loss-function-2" class="slide level3">
-<h3>Discriminator loss function (2)</h3>
+<section id="discriminator-loss-function-2" class="slide level3"
+data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">Discriminator loss function (2)</h3>
 <p>Binary cross-entropy loss:</p>
 <p><span class="math display">\[- \sum_{i=1}^N y_i \log D_\phi(x_i) -
 \sum_{i=1}^N (1-y_i) \log (1-D_\phi(x_i))\]</span></p>
 <p>Left side is for “true” samples and the right side is for “fake”
 samples…</p>
 </section>
-<section id="discriminator-objective" class="slide level3">
-<h3>Discriminator objective</h3>
+<section id="discriminator-objective" class="slide level3"
+data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">Discriminator objective</h3>
 <p>Replace sums with expectations, then discriminator wants to
 <em>maximize</em></p>
 <p><span class="math display">\[\mathbb{E}_{x \sim {p}_{\textrm{data}}}
 [\log D_\phi({x})] +
 \mathbb{E}_{z \sim p_{z}} [\log (1-D_\phi(G_\theta({z})))]\]</span></p>
 </section>
-<section id="generator-objective-1" class="slide level3">
-<h3>Generator objective (1)</h3>
+<section id="generator-objective-1" class="slide level3"
+data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">Generator objective (1)</h3>
 <p>Generator wants to update its parameters <span
 class="math inline">\(\theta\)</span> so that:</p>
 <ul>
@@ -974,15 +1131,17 @@ for generated data) is close to 1</li>
 (1-D_\phi(G_\theta({z})))]\)</span></li>
 </ul>
 </section>
-<section id="overall-objective" class="slide level3">
-<h3>Overall objective</h3>
+<section id="overall-objective" class="slide level3"
+data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">Overall objective</h3>
 <p><span class="math display">\[\min_{\theta} \max_{\phi}  \mathbb{E}_{x
 \sim {p}_{\textrm{data}}} [\log D_\phi({x})] +
 \mathbb{E}_{z \sim p_{z}} [\log (1-D_\phi(G_\theta({z})))]\]</span></p>
 </section>
 <section id="problem-gradient-of-cross-entropy-loss"
-class="slide level3">
-<h3>Problem: gradient of cross-entropy loss</h3>
+class="slide level3" data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">Problem: gradient of cross-entropy
+loss</h3>
 <ul>
 <li>Cross-entropy loss designed to accelerate learning (steep gradient)
 when classifier is wrong</li>
@@ -990,8 +1149,9 @@ when classifier is wrong</li>
 improve!</li>
 </ul>
 </section>
-<section id="generator-objective-2" class="slide level3">
-<h3>Generator objective (2)</h3>
+<section id="generator-objective-2" class="slide level3"
+data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">Generator objective (2)</h3>
 <ul>
 <li>Instead, generator can do gradient <em>ascent</em> on the
 objective</li>
@@ -1006,8 +1166,10 @@ maximizing likelihood of discriminator being wrong.<br />
 generator samples</li>
 </ul>
 </section>
-<section id="training-first-update-discriminator" class="slide level3">
-<h3>Training: First, update discriminator</h3>
+<section id="training-first-update-discriminator" class="slide level3"
+data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">Training: First, update
+discriminator</h3>
 <ol type="1">
 <li>Get mini-batch of size <span class="math inline">\(m\)</span> from
 data: <span class="math inline">\({x}^{(1)}, \ldots, {x}^{(m)} \sim
@@ -1031,8 +1193,10 @@ D_\phi({x}^{(i)}) + \log (1 - D_\phi(G_\theta({z}^{(i)})))
 
 </aside>
 </section>
-<section id="training-then-update-generator" class="slide level3">
-<h3>Training: Then, update generator</h3>
+<section id="training-then-update-generator" class="slide level3"
+data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">Training: Then, update
+generator</h3>
 <ol start="5" type="1">
 <li>Get mini-batch of size <span class="math inline">\(m\)</span> from
 noise input: <span class="math inline">\({z}^{(1)}, \ldots, {z}^{(m)}
@@ -1047,16 +1211,20 @@ each fake sample.</li>
 <p><span class="math display">\[\frac{1}{m}  \sum_{i=1}^m \log
 \left(D_\phi(G_\theta({z}^{(i)})) \right)\]</span></p>
 </section>
-<section id="illustration-training-discriminator" class="slide level3">
-<h3>Illustration: training discriminator</h3>
+<section id="illustration-training-discriminator" class="slide level3"
+data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">Illustration: training
+discriminator</h3>
 <figure>
 <img data-src="../images/9-gan-discriminator.png" style="width:100.0%"
 alt="Training the discriminator." />
 <figcaption aria-hidden="true">Training the discriminator.</figcaption>
 </figure>
 </section>
-<section id="illustration-training-generator" class="slide level3">
-<h3>Illustration: training generator</h3>
+<section id="illustration-training-generator" class="slide level3"
+data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">Illustration: training
+generator</h3>
 <figure>
 <img data-src="../images/9-gan-generator.png" style="width:100.0%"
 alt="Training the generator." />
@@ -1074,6 +1242,7 @@ alt="Training the generator." />
   </div>
 
   <script src="reveal.js-master/dist/reveal.js"></script>
+<script src="reveal.js-master/plugin/chalkboard/plugin.js"></script>
 
   <!-- reveal.js plugins -->
   <script src="reveal.js-master/plugin/notes/notes.js"></script>
@@ -1104,7 +1273,7 @@ alt="Training the generator." />
         progress: true,
 
         // Display the page number of the current slide
-        slideNumber: false,
+        slideNumber: "c/t",
 
         // 'all', 'print', or 'speaker'
         showSlideNumber: 'all',
@@ -1226,9 +1395,19 @@ alt="Training the generator." />
         // viewDistance in order to save resources.
         mobileViewDistance: 2,
 
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1280,
+
+        height: 700,
+
+        maxScale: 1,
+
         math: {
           mathjax: '/usr/share/javascript/mathjax/MathJax.js',
           config: 'TeX-AMS_HTML-full',
+          TeX: { extensions: ['color.js'] },
           tex2jax: {
             inlineMath: [['\\(','\\)']],
             displayMath: [['\\[','\\]']],
@@ -1243,8 +1422,14 @@ alt="Training the generator." />
           },
         },
 
-        // reveal.js plugins
+              chalkboard: {
+          grid: false,
+          theme: "whiteboard",
+        },
+
+  // reveal.js plugins
         plugins: [
+          RevealChalkboard,
           RevealMath,
           RevealNotes,
           RevealSearch,

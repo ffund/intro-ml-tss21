@@ -165,9 +165,11 @@ $$ Q_{k,l} = \frac{1}{N} \sum_{i=1}^N (x_{ik} - \bar{x}_k)(x_{il} - \bar{x}_l)$$
 
 ::: notes
 
+To compute the variance of a projection, we need the covariance matrix.
+
 Note: $x$ and $y$ in this notation are two different features, not a feature matrix and label.
 
-![Illustration of covariance matrix.](../images/9-cov-matrix.png){ width=35% }
+![Illustration of covariance matrix.](../images/9-cov-matrix.png){ width=25% }
 
 
 :::
@@ -192,7 +194,7 @@ Projection onto a unit vector $v$: $z_i= v^T x_i$
 
 ::: notes
 
-Now we have these mean-removed rows of data, and we want to project each row onto some vector $v$, where $z$ is the projection of $\widetilde{x}_i$ onto $v$. And we want to choose $v$ to maximize the variance of $z$, $s_z^2$. 
+Now we want to project each row of data onto some vector $v$, where $z_i$ is the (scalar) projection of $x_i$ onto $v$. And we want to choose $v$ to maximize the variance of $z$, $s_z^2$. 
 
 We will call this the *directional variance* - the variance of the projection of the row onto $v$.
 
@@ -205,6 +207,16 @@ Given data $\widetilde{x}_i$, what directions of unit vector $v$ ($||v|| = 1$) m
 
 $$\operatorname*{max}_v v^T Q v \quad \text{s.t} ||v|| = 1$$
 
+### Maximizing directional variance (2)
+
+
+Let $v_1, \ldots, v_p$ be *eigenvectors* of $Q$ (there are $p$): 
+
+$$Q v_j = \lambda_j v_j$$
+
+* Sort them in descending order: $\lambda_1 \geq \lambda_2 \geq \cdots \lambda_p$. 
+* The largest one is the vector that maximizes directional variance, the next is direction of second most variance, etc.
+* These eigenvectors are the *principal components* (PCs).
 
 ::: notes
 
@@ -215,23 +227,9 @@ Important note:
 * a $p \times p$ matrix has $p$ eigenvectors.
 * the eigenvectors are orthogonal.
 
-![Eigenvectors and eigenvalues.](../images/9-eigen.png){ width=35% }
+![Eigenvectors and eigenvalues.](../images/9-eigen.png){ width=25% }
 
-:::
-
-### Maximizing directional variance (2)
-
-
-Let $v_1, \ldots, v_p$ be *eigenvectors* of $Q$ (there are $p$): 
-
-$$Q v_j = \lambda_j v_j$$
-
-* Sort them in descending order: $\lambda_1 \geq \lambda_2 \geq \cdots \lambda_p$. 
-* The largest one is the vector that maximizes directional variance, the next is direction of second most variance, etc.
-
-::: notes
-
-
+\newpage
 
 **Theorem**: any local maximum of the optimization problem is an eigenvector of $Q$:
 
@@ -241,7 +239,7 @@ $$\operatorname*{max}_v v^T Q v \quad \text{s.t} ||v|| = 1$$
 
 $$L(v, \lambda) = v^T Qv - \lambda [ || v||^2 -1]$$
 
-At any local maxima,
+At any local maximum,
 
 $$\frac{\partial L}{\partial v} = 0 \implies Qv - \lambda v = 0$$
 
@@ -250,6 +248,10 @@ Therefore, $v$ is an eigenvector of $Q$.
 For a detailed proof of this, see [this set of notes](https://www.stat.cmu.edu/~cshalizi/uADA/15/lectures/17.pdf) by Cosma Shalizi at CMU.
 
 :::
+
+### PCA intuition (4)
+
+![Gray and black lines form a rotating coordinate frame. When variance of projection is maximized, the black line points in direction of first eigenvector of covariance matrix (direction of maximum variance), and grey line points toward second eigenvector (direction of second-most variance). [View animation here.](https://stats.stackexchange.com/a/140579/41284)](../images/pca-animation.gif){ width=50% }
 
 
 ### Projections onto eigenvectors: uncorrelated features
@@ -262,7 +264,7 @@ $$z_j = X v_j, \quad z_k = X v_k \rightarrow Cov(z_j, z_k) = 0 \quad (j \neq k)$
 
 ::: notes
  
- These projections are called the _principal components_, and we use them to approximate the data.
+ These projections $z_j$ (sometimes called *PC scores*) are the new features, and we use them to approximate the data.
  
 ::: 
 
@@ -314,6 +316,8 @@ $$\frac{1}{N} \sum_{i=1}^N ||\widetilde{x}_i - \hat{x}_i||^2 = \sum_{j=p'+1}^p \
 
 The projection onto the first principal components carries the most information; the projection onto the last principal components carries the least. So the error due to missing the last PCs is small!
 
+This is the second objective from "PCA intuition (3)": total variance = variance kept (largest eigenvalues) + reconstruction error (smallest eigenvalues). So maximizing variance of the projection and minimizing reconstruction error give the same PCs.
+
 :::
 
 
@@ -343,10 +347,6 @@ Excellent set of notes on the topic: [Link](https://www.stat.cmu.edu/~cshalizi/u
 
 \newpage
 
-
-### PCA intuition (4)
-
-![In the animation, gray and black lines form a rotating coordinate frame. When variance of projection is maximized, the black line points in direction of first eigenvector of covariance matrix (direction of maximum variance of the data), and grey line points toward second eigenvector (direction of second-most variance of the data). [View animation here.](https://stats.stackexchange.com/a/140579/41284)](../images/pca-animation.gif){ width=50% }
 
 ### PCA in summary
 
@@ -542,20 +542,25 @@ What should the architecture of the network be? We want to make sure it doesn't 
 
 :::
 
-### Learning a useful representation
+### Avoiding the identity function
 
-* Undercomplete autoencoder: make latent dimension smaller than input
-* Denoising: input $\tilde{x} = x + \text{noise}$, target $x$
-* Variational autoencoder: encoder outputs a distribution, latent vector sampled from it, and loss includes reconstruction + penalty enforcing smooth latent representation
+Make reconstruction harder, so the network must learn structure in the data:
+
+* Limit the latent representation: fewer units (*undercomplete*), or few active units (*sparse*)
+* Corrupt the input, target is the original: add noise (*denoising*), or hide part of it (*masked*)
 
 ::: notes
 
-The bottleneck approach is less central in modern deep learning autoencoders — instead we rely more on regularization strategies like denoising or VAEs.
-(In the special case of a linear encoder/decoder and MSE loss, an undercomplete autoencoder reduces to PCA.)
+(With a linear encoder/decoder and MSE loss, an undercomplete autoencoder learns the same *subspace* as PCA - the space spanned by the top principal components - but not necessarily the principal components themselves.)
 
-Denoising autoencoders are used to clean up inputs - e.g. remove noise from audio in a Zoom call.
+\newpage
 
-VAEs are used for generative modeling - e.g., creating new images by sampling from the latent space.
+Uses of autoencoders:
+
+* **Feature extraction**: train the autoencoder, then use the encoder output as features for another task (e.g. masked autoencoders).
+* **Denoising**: clean up inputs, e.g. remove background noise from audio in a Zoom call.
+* **Compression**: e.g. a *variational autoencoder* (VAE) compresses images to a small latent representation; image generation models work in this latent space, and the VAE decoder turns the result into a full-size image.
+* **Interpretability**: train a *sparse* autoencoder (many latent units, but only a few active for each input) on the internal activations of a large model, e.g. an LLM. Each latent unit tends to match one human-understandable concept (e.g. "Python code"), so we can see which concepts the model uses.
 
 :::
 
@@ -569,8 +574,7 @@ VAEs are used for generative modeling - e.g., creating new images by sampling fr
 ![Is this network forced to learn a low-dimensional representation?](../images/undercomplete-autoencoder.svg){ width=30% }
 
 
-
-### Sparse autoencoder (2)
+### Sparse autoencoder
 
 Allow many hidden units, but for a given input, most of them must produce a very small activation.
 
@@ -580,10 +584,7 @@ Allow many hidden units, but for a given input, most of them must produce a very
 * **Undercomplete autoencoder**: uses entire network for each sample. Limits capacity to memorize, but also limits capacity to extract complex features.
 * **Sparse autoencoder**: different parts of network can "specialize" depending on input. Limits capacity to memorize, but can still extract complex features.
 
-
 -->
-
-\newpage
 
 
 <!--
@@ -600,6 +601,30 @@ Allow many hidden units, but for a given input, most of them must produce a very
 ### Example: MNIST visualization
 
 ![Image via Hinton et al "Reducing the dimensionality of data with neural networks", Science, 2006.](../images/autoencoder-mnist.png){ width=80% }
+
+\newpage
+
+### Example: masked autoencoder (1)
+
+![Masked autoencoder architecture. Only the visible patches go through the encoder; the decoder reconstructs the full image. Image via He et al "Masked Autoencoders Are Scalable Vision Learners", CVPR 2022.](../images/10-mae-arch.png){ width=70% }
+
+::: notes
+
+A masked autoencoder hides a large fraction of the input (e.g. 75% of image patches) and is trained to reconstruct the missing parts. To do this well, it has to learn something about the *content* of the image - not just copy pixels. After training, the decoder is discarded, and the encoder is used as a feature extractor for other tasks (e.g. classification).
+
+:::
+
+### Example: masked autoencoder (2)
+
+![Masked image (left), reconstruction (middle), and original (right). 80% of the image patches are masked. Image via He et al, CVPR 2022.](../images/10-mae-samples.png){ width=100% }
+
+::: notes
+
+*Self-supervised learning*: the label/target comes from the sample itself, then we train using a supervised loss function.
+
+The same idea is used to train some language models: mask some words in a sentence, and train the model to predict them.
+
+:::
 
 
 
