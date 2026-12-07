@@ -763,10 +763,9 @@ steps</em>.</p>
 <p><span class="math display">\[G_t = R_{t+1} + \gamma R_{t+2} +
 \gamma^2 R_{t+3} + \ldots\]</span></p>
 <aside class="notes">
-<p>Instead of just immediate reward, now we care about returns - allows
-credit assignment over the whole trajectory. Our policy should make
-actions that produced higher return more likely, and those that produced
-lower return less likely, even if the effect is delayed.</p>
+<p>Now we care about returns - allows credit assignment over the whole
+trajectory. Our policy should make actions that produced higher return
+more likely, even if the effect is delayed.</p>
 </aside>
 </section>
 
@@ -815,8 +814,9 @@ is a sum of <span class="math inline">\(\ln \pi_\theta(a_t \mid
 s_t)\)</span> over time steps (state transitions do not depend on <span
 class="math inline">\(\theta\)</span>), and <span
 class="math inline">\(G(\tau)\)</span> becomes <span
-class="math inline">\(G_t\)</span> because <span
-class="math inline">\(a_t\)</span> cannot affect earlier rewards.</p>
+class="math inline">\(G_t\)</span> because rewards before <span
+class="math inline">\(a_t\)</span> are the same whatever <span
+class="math inline">\(a_t\)</span> is, so on average they cancel.</p>
 </aside>
 <!-- 
 
@@ -875,6 +875,14 @@ rule</h3>
 \alpha G_t\, \nabla_\theta \ln \pi_\theta(a_t \mid s_t)\]</span></p>
 <p>where <span class="math inline">\(G_t\)</span> is known only at the
 end of the episode.</p>
+<aside class="notes">
+<p>We apply this once for each time step <span
+class="math inline">\(t\)</span> of one sampled episode, in place of the
+sum and the expectation.</p>
+<p>We will use softmax, which turns real-valued preferences <span
+class="math inline">\(\theta_{s,a}\)</span> into probabilities, like in
+the bandit case.</p>
+</aside>
 </section>
 <section id="gradient-of-the-log-policy-for-softmax"
 class="slide level3" data-background-color="#f2f2f2">
