@@ -329,9 +329,8 @@ s,a)\, V_{*}(s&#39;) \right]
 <p>Here <span class="math inline">\(P(s&#39; \mid s,a) = \sum_{r}
 P(s&#39;, r \mid s,a)\)</span>. (To use this, the agent would need to
 know the state transition function.)</p>
-<p>Later, we will discuss strategies for learning the value function
-and/or policy.</p>
-<p>But first: what type of policy will the RL agent use?</p>
+<p>Now we know <em>what</em> we want to learn. But <em>how</em> do we
+learn from experience? There are some subtleties…</p>
 </aside>
 </section></section>
 <section>
@@ -347,9 +346,9 @@ data-background-color="#f2f2f2">
 might miss out on learning about other, better actions!</p>
 <ul>
 <li><strong>exploration</strong>: take some action to find out about
-environment, even if you may miss out on some reward</li>
+environment, even if you miss out on reward</li>
 <li><strong>exploitation</strong>: take the action that maximizes
-reward, based on what you know about the environment.</li>
+reward, based on what you know about environment.</li>
 </ul>
 </section>
 <section id="epsilon-greedy-policy" class="slide level3"
@@ -365,20 +364,21 @@ choose greedy action</li>
 <p>The greedy action is chosen with probability <span
 class="math inline">\(1-\epsilon +
 \frac{\epsilon}{|\mathcal{A}|}\)</span>, since it can also be selected
-during random exploration.</p>
+during exploration.</p>
 <p>Can decay <span class="math inline">\(\epsilon\)</span> over
 time.</p>
 <aside class="notes">
-<p>There are many alternatives, e.g. an upper confidence bound policy,
-where we trade off actions that we know are optimal vs actions about
-whose effect we are less certain.</p>
+<p>There are many alternatives, e.g. an upper confidence bound policy
+(<span class="math inline">\(\mu(a) + \kappa \sigma(a)\)</span>), where
+we trade off actions that we know are optimal vs actions about whose
+effect we are less certain.</p>
 <p>In either case: you would still use a greedy policy during inference!
 It’s just during training that you would use a policy that includes both
 exploitation and exploration. (A method is “off-policy” when the policy
 it uses to act during training is different from the policy it is
 learning about.)</p>
-<p>Now that we have a policy - we need to learn a value function. And of
-course, we want to learn from <em>experience</em>.</p>
+<p>Now that we have a policy - we need to learn a value function. And we
+want to learn from <em>experience</em>.</p>
 </aside>
 </section>
 <section id="monte-carlo" class="slide level3"
@@ -424,10 +424,9 @@ value is estimated)</li>
 <li>minus previous estimate of value of state <span
 class="math inline">\(S_t\)</span> (estimated)</li>
 </ul>
-<p>Here we have essentially broken down <span
-class="math inline">\(G_t\)</span> into <span
-class="math inline">\(R_{t+1}\)</span> (immediate reward) and <span
-class="math inline">\(\gamma V_{\pi}(S_{t+1})\)</span> (discounted
+<p>Here we have broken down <span class="math inline">\(G_t\)</span>
+into <span class="math inline">\(R_{t+1}\)</span> (immediate reward) and
+<span class="math inline">\(\gamma V_{\pi}(S_{t+1})\)</span> (discounted
 future reward).</p>
 </aside>
 </section></section>
@@ -451,7 +450,8 @@ simplest possible problem. It is:</p>
 <li>value-based</li>
 <li>updates its estimate after every step, like TD learning (but with no
 next state, the TD target <span class="math inline">\(R_{t+1} + \gamma
-V(S_{t+1})\)</span> is just the reward)</li>
+V(S_{t+1})\)</span> is just the reward <span
+class="math inline">\(R_{t+1}\)</span>)</li>
 <li>and learns the expected value of each action</li>
 </ul>
 </aside>
@@ -614,7 +614,7 @@ data-background-color="#f2f2f2">
 steps</h3>
 <aside class="notes">
 <figure>
-<img data-src="../images/rl-q-learning-after.png" style="width:80.0%"
+<img data-src="../images/rl-q-learning-after.png" style="width:60.0%"
 alt="After two steps." />
 <figcaption aria-hidden="true">After two steps.</figcaption>
 </figure>
@@ -1035,8 +1035,9 @@ gradient.</figcaption>
 </figure>
 <p>As before, if we want to learn a very large state space, then instead
 of maintaining a table of action preferences <span
-class="math inline">\(\theta\)</span>, we can train a neural network to
-approximate <span class="math inline">\(\theta(s,a)\)</span>.</p>
+class="math inline">\(\theta\)</span>, we can train a model such as a
+neural network to approximate <span
+class="math inline">\(\theta(s,a)\)</span>.</p>
 <!-- 
 
 Notation note:
