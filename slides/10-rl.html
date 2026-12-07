@@ -29,24 +29,83 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="reveal.js-master/dist/theme/white.css" id="theme">
+  <link rel="stylesheet" href="reveal.js-master/dist/theme/myplanet.css" id="theme">
+  <style>
+    /* pandoc's default template sets div.column{overflow-x: auto}, which adds scroll bars */
+    .reveal div.column { overflow: visible !important; }
+    .reveal div.column img { max-width: 100%; }
+  </style>
+  <script>
+  new MutationObserver(function(mutations, observer) {
+    var target = document.querySelector('#title-slide, .title-slide');
+    if (target && !target.hasAttribute('data-background-color')) {
+      target.setAttribute('data-background-color', '#57068c');
+      observer.disconnect();
+    }
+  }).observe(document.documentElement, {childList: true, subtree: true});
+
+  window.addEventListener('load', function() {
+    var maximumFontSize = 40;
+    var minimumFontSize = 20;
+
+    function fitSlide(slide) {
+      if (!slide || slide.classList.contains('stack')) return;
+
+      var canvas = slide.parentElement;
+      slide.style.fontSize = maximumFontSize + 'px';
+
+      for (var size = maximumFontSize; size > minimumFontSize; size--) {
+        if (slide.scrollHeight <= canvas.clientHeight &&
+            slide.scrollWidth <= canvas.clientWidth) break;
+        slide.style.fontSize = (size - 1) + 'px';
+      }
+
+      Reveal.layout();
+    }
+
+    function fitCurrentSlide(event) {
+      var slide = event && event.currentSlide || Reveal.getCurrentSlide();
+      requestAnimationFrame(function() { fitSlide(slide); });
+    }
+
+    Reveal.on('ready', fitCurrentSlide);
+    Reveal.on('slidechanged', fitCurrentSlide);
+
+    if (Reveal.isReady()) fitCurrentSlide();
+    if (document.fonts) document.fonts.ready.then(fitCurrentSlide);
+    if (window.MathJax && MathJax.Hub) MathJax.Hub.Queue(fitCurrentSlide);
+  });
+  </script>
+  <link rel="stylesheet" href="reveal.js-master/plugin/chalkboard/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 <body>
   <div class="reveal">
     <div class="slides">
 
-<section id="title-slide">
+<section id="title-slide" class="poll-title-slide">
   <h1 class="title">Reinforcement learning</h1>
   <p class="author">Fraida Fund</p>
+
+<div class="poll-title-content">
+  <img class="poll-title-qr" src="../images/polleverywhere-ffund.png" alt="QR code for PollEv.com/ffund">
+  <div class="poll-title-copy">
+    <div class="poll-title-prompt">Open on your phone/laptop:</div>
+    <div class="poll-title-url"><a href="https://pollev.com/ffund" target="_blank" rel="noopener">PollEv.com/ffund</a></div>
+    <div class="poll-title-instructions">In the &quot;Name&quot; field put your<br>net ID (e.g. ff524) and<br>&quot;Continue&quot;.</div>
+  </div>
+</div>
 </section>
 
 <section>
-<section id="reinforcement-learning" class="title-slide slide level2">
-<h2>Reinforcement learning</h2>
+<section id="reinforcement-learning" class="title-slide slide level2"
+data-background-color="#ab82c5">
+<h2 data-background-color="#ab82c5">Reinforcement learning</h2>
 
 </section>
-<section id="elements-of-rl" class="slide level3">
-<h3>Elements of RL</h3>
+<section id="elements-of-rl" class="slide level3"
+data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">Elements of RL</h3>
 <ul>
 <li>An <em>agent</em> acts in an <em>environment</em></li>
 <li>The agent sees a sequence of <em>observations</em> about the
@@ -64,8 +123,9 @@ scenario.</figcaption>
 </figure>
 </aside>
 </section>
-<section id="elements-of-rl---environment" class="slide level3">
-<h3>Elements of RL - environment</h3>
+<section id="elements-of-rl---environment" class="slide level3"
+data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">Elements of RL - environment</h3>
 <ul>
 <li>The <em>state</em> of the agent at time <span
 class="math inline">\(t\)</span> is <span
@@ -89,8 +149,9 @@ and the state transition function, “live” outside the agent - part of
 the environment.</p>
 </aside>
 </section>
-<section id="elements-of-rl---observations" class="slide level3">
-<h3>Elements of RL - observations</h3>
+<section id="elements-of-rl---observations" class="slide level3"
+data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">Elements of RL - observations</h3>
 <p>Over interactions in <span class="math inline">\(T\)</span> time
 steps, the agent takes a sequence of actions and observes next states
 and rewards.</p>
@@ -99,9 +160,10 @@ and rewards.</p>
 <p><span class="math display">\[S_0, A_0, R_1, S_1, A_1, R_2, S_2,
 \dots, A_{T-1}, R_T, S_T\]</span></p>
 </section>
-<section id="elements-of-rl---what-agent-may-learn"
-class="slide level3">
-<h3>Elements of RL - what agent may learn</h3>
+<section id="elements-of-rl---what-agent-may-learn" class="slide level3"
+data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">Elements of RL - what agent may
+learn</h3>
 <aside class="notes">
 <ul>
 <li>the <em>policy</em> <span class="math inline">\(\pi\)</span> is the
@@ -117,8 +179,9 @@ the environment</li>
 </ul>
 </aside>
 </section>
-<section id="taxonomy-of-rl-agents" class="slide level3">
-<h3>Taxonomy of RL agents</h3>
+<section id="taxonomy-of-rl-agents" class="slide level3"
+data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">Taxonomy of RL agents</h3>
 <aside class="notes">
 <figure>
 <img data-src="../images/10-taxnomy-rl.png" style="width:40.0%"
@@ -151,12 +214,14 @@ situations by computation on the model.)</li>
 </aside>
 </section></section>
 <section>
-<section id="the-optimization-problem" class="title-slide slide level2">
-<h2>The optimization problem</h2>
+<section id="the-optimization-problem" class="title-slide slide level2"
+data-background-color="#ab82c5">
+<h2 data-background-color="#ab82c5">The optimization problem</h2>
 
 </section>
-<section id="reward" class="slide level3">
-<h3>Reward</h3>
+<section id="reward" class="slide level3"
+data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">Reward</h3>
 <p>Suppose the state transition function is</p>
 <p><span class="math display">\[P(s&#39;, r \mid s, a)  = \mathbb{P}
 [S_{t+1} = s&#39;, R_{t+1} = r \mid S_t = s, A_t = a]\]</span></p>
@@ -172,62 +237,67 @@ class="math inline">\(a\)</span>, while obtaining reward <span
 class="math inline">\(r\)</span>.</p>
 </aside>
 </section>
-<section id="policy" class="slide level3">
-<h3>Policy</h3>
+<section id="policy" class="slide level3"
+data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">Policy</h3>
 <p>We want a <em>policy</em>, or a probability distribution over actions
 for a given state:</p>
 <p><span class="math display">\[\pi(a \mid s) = \mathbb{P}_\pi [A=a \mid
 S=s]\]</span></p>
 </section>
-<section id="value-function" class="slide level3">
-<h3>Value function</h3>
+<section id="return" class="slide level3"
+data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">Return</h3>
 <p>Let future reward (<strong>return</strong>) from time <span
 class="math inline">\(t\)</span> on be</p>
 <p><span class="math display">\[G_t = R_{t+1} + \gamma R_{t+2} +
 \gamma^2 R_{t+3} + \dots = \sum_{k=t+1}^{T} \gamma^{k-t-1}
 R_{k}\]</span></p>
 <p>where the discount factor <span class="math inline">\(0 &lt; \gamma
-&lt; 1\)</span> penalizes future reward.</p>
+&lt; 1\)</span> penalizes future reward. Note that <span
+class="math inline">\(G_t = R_{t+1} + \gamma G_{t+1}\)</span>.</p>
 </section>
-<section id="state-value" class="slide level3">
-<h3>State-value</h3>
+<section id="state-value" class="slide level3"
+data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">State-value</h3>
 <p>The state-value of a state <span class="math inline">\(s\)</span> is
 the expected return if we are in the state at time t:</p>
 <p><span class="math display">\[V_{\pi}(s) = \mathbb{E}_{\pi}[G_t \mid
 S_t = s]\]</span></p>
 </section>
-<section id="action-value" class="slide level3">
-<h3>Action-value</h3>
+<section id="action-value" class="slide level3"
+data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">Action-value</h3>
 <p>The action value of a state-action pair is</p>
 <p><span class="math display">\[Q_{\pi}(s, a) = \mathbb{E}_{\pi}[G_t
 \mid S_t = s, A_t = a]\]</span></p>
 </section>
-<section id="relationship-between-q-and-v" class="slide level3">
-<h3>Relationship between Q and V</h3>
+<section id="relationship-between-q-and-v" class="slide level3"
+data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">Relationship between Q and V</h3>
 <p>For a policy <span class="math inline">\(\pi\)</span>, we can sum the
 action values weighted by the probability of that action to get:</p>
 <p><span class="math display">\[V_{\pi}(s) = \sum_{a \in \mathcal{A}}
 Q_{\pi}(s, a) \pi(a \mid s)\]</span></p>
-</section>
-<section id="action-advantage-function" class="slide level3">
-<h3>Action advantage function</h3>
+<aside class="notes">
 <p>The difference between them is the action advantage:</p>
 <p><span class="math display">\[A_{\pi}(s, a) = Q_{\pi}(s, a) -
 V_{\pi}(s)\]</span></p>
-<aside class="notes">
 <p>“Taking this action in this state” vs. “getting to this state.”</p>
 </aside>
 </section>
-<section id="optimal-value-function" class="slide level3">
-<h3>Optimal value function</h3>
+<section id="optimal-value-function" class="slide level3"
+data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">Optimal value function</h3>
 <p>The optimal value function maximizes the return (future expected
 reward):</p>
 <p><span class="math display">\[V_{*}(s) = \max_{\pi}
 V_{\pi}(s)\]</span> <span class="math display">\[Q_{*}(s, a) =
 \max_{\pi} Q_{\pi}(s, a)\]</span></p>
 </section>
-<section id="optimal-policy" class="slide level3">
-<h3>Optimal policy</h3>
+<section id="optimal-policy" class="slide level3"
+data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">Optimal policy</h3>
 <p>The optimal policy selects, in each state, the action with highest
 optimal action-value:</p>
 <p><span class="math display">\[\pi_{*}(s) = \arg\max_{a \in
@@ -244,24 +314,35 @@ state, an action that achieves <span class="math inline">\(\max_a
 Q_*(s,a)\)</span>.)</p>
 </aside>
 </section>
-<section id="optimal-policy-breakdown" class="slide level3">
-<h3>Optimal policy breakdown</h3>
+<section id="optimal-policy-breakdown" class="slide level3"
+data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">Optimal policy breakdown</h3>
 <p>We can also express the optimal action in terms of current reward and
 the discounted value of next state:</p>
 <p><span class="math display">\[
 \pi_{*}(s)
 = \arg\max_{a \in \mathcal{A}}
-\left[\, r(s,a) \;+\; \gamma \sum_{s&#39; \in \mathcal{S}} P(s&#39; \mid
+\left[\, R(s,a) \;+\; \gamma \sum_{s&#39; \in \mathcal{S}} P(s&#39; \mid
 s,a)\, V_{*}(s&#39;) \right]
 \]</span></p>
 <aside class="notes">
+<p>Here <span class="math inline">\(P(s&#39; \mid s,a) = \sum_{r}
+P(s&#39;, r \mid s,a)\)</span>. (To use this, the agent would need to
+know the state transition function.)</p>
 <p>Later, we will discuss strategies for learning the value function
 and/or policy.</p>
 <p>But first: what type of policy will the RL agent use?</p>
 </aside>
+</section></section>
+<section>
+<section id="learning-from-experience" class="title-slide slide level2"
+data-background-color="#ab82c5">
+<h2 data-background-color="#ab82c5">Learning from experience</h2>
+
 </section>
-<section id="exploration-and-exploitation" class="slide level3">
-<h3>Exploration and exploitation</h3>
+<section id="exploration-and-exploitation" class="slide level3"
+data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">Exploration and exploitation</h3>
 <p>If the policy is always to take the best action we know about, we
 might miss out on learning about other, better actions!</p>
 <ul>
@@ -271,8 +352,10 @@ environment, even if you may miss out on some reward</li>
 reward, based on what you know about the environment.</li>
 </ul>
 </section>
-<section id="epsilon-greedy-policy" class="slide level3">
-<h3><span class="math inline">\(\epsilon\)</span>-greedy policy</h3>
+<section id="epsilon-greedy-policy" class="slide level3"
+data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2"><span
+class="math inline">\(\epsilon\)</span>-greedy policy</h3>
 <ul>
 <li>With probability <span class="math inline">\(\epsilon\)</span>,
 choose random action uniformly</li>
@@ -291,14 +374,16 @@ where we trade off actions that we know are optimal vs actions about
 whose effect we are less certain.</p>
 <p>In either case: you would still use a greedy policy during inference!
 It’s just during training that you would use a policy that includes both
-exploitation and exploration. (We call this “off-policy” when we use a
-different policy during training and inference.)</p>
+exploitation and exploration. (A method is “off-policy” when the policy
+it uses to act during training is different from the policy it is
+learning about.)</p>
 <p>Now that we have a policy - we need to learn a value function. And of
 course, we want to learn from <em>experience</em>.</p>
 </aside>
 </section>
-<section id="monte-carlo" class="slide level3">
-<h3>Monte Carlo</h3>
+<section id="monte-carlo" class="slide level3"
+data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">Monte Carlo</h3>
 <p>We could update value function for a state after the end of a
 <em>complete</em> experience, after observing <span
 class="math inline">\(G_t\)</span>.</p>
@@ -315,13 +400,13 @@ class="math inline">\(S_t\)</span>, plus learning rate times:</p>
 <li>minus previous estimate of value of state <span
 class="math inline">\(S_t\)</span> (estimated)</li>
 </ul>
-<p>However, this only considers the return of an entire experience -
-does not consider which states/actions in the experience were useful,
-and which were not.</p>
+<p>However, we have to wait until the end of the experience to update,
+and <span class="math inline">\(G_t\)</span> can be very noisy.</p>
 </aside>
 </section>
-<section id="td-learning" class="slide level3">
-<h3>TD learning</h3>
+<section id="td-learning" class="slide level3"
+data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">TD learning</h3>
 <p>Instead, we could update the value function after a single step,
 e.g. after observing <span class="math inline">\(R_{t+1}\)</span> and
 <span class="math inline">\(S_{t+1}\)</span> but no more.</p>
@@ -348,8 +433,9 @@ future reward).</p>
 </section></section>
 <section>
 <section id="multi-armed-bandits-with-value-estimation"
-class="title-slide slide level2">
-<h2>Multi-armed bandits with value estimation</h2>
+class="title-slide slide level2" data-background-color="#ab82c5">
+<h2 data-background-color="#ab82c5">Multi-armed bandits with value
+estimation</h2>
 <ul>
 <li><span class="math inline">\(k\)</span>-armed bandit can take one of
 <span class="math inline">\(k\)</span> actions, receives reward</li>
@@ -363,13 +449,16 @@ class="title-slide slide level2">
 simplest possible problem. It is:</p>
 <ul>
 <li>value-based</li>
-<li>uses TD learning</li>
+<li>updates its estimate after every step, like TD learning (but with no
+next state, the TD target <span class="math inline">\(R_{t+1} + \gamma
+V(S_{t+1})\)</span> is just the reward)</li>
 <li>and learns the expected value of each action</li>
 </ul>
 </aside>
 </section>
-<section id="action-values" class="slide level3">
-<h3>Action values</h3>
+<section id="action-values" class="slide level3"
+data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">Action values</h3>
 <p>Suppose the true value of selecting action <span
 class="math inline">\(a\)</span> at time <span
 class="math inline">\(t\)</span> is</p>
@@ -381,10 +470,14 @@ class="math inline">\(a\)</span>.</p>
 <aside class="notes">
 <p><span class="math inline">\(R_t\)</span> can be stochastic - we don’t
 necessarily get the same reward for the same action.</p>
+<p>(For bandits, <span class="math inline">\(R_t\)</span> is the reward
+for action <span class="math inline">\(A_t\)</span>; elsewhere we call
+it <span class="math inline">\(R_{t+1}\)</span>.)</p>
 </aside>
 </section>
-<section id="estimated-action-values" class="slide level3">
-<h3>Estimated action values</h3>
+<section id="estimated-action-values" class="slide level3"
+data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">Estimated action values</h3>
 <ul>
 <li><span class="math inline">\(q_*(a)\)</span> is unknown</li>
 <li>We <em>estimate</em> the value of action <span
@@ -400,8 +493,9 @@ action values.</p>
 </aside>
 </section>
 <section id="iterative-approximation-for-bandit-value-estimation"
-class="slide level3">
-<h3>Iterative approximation for bandit value estimation</h3>
+class="slide level3" data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">Iterative approximation for bandit
+value estimation</h3>
 <p>After selecting action <span class="math inline">\(A_t\)</span> and
 observing reward <span class="math inline">\(R_t\)</span>, we update the
 estimate:</p>
@@ -419,8 +513,10 @@ class="math inline">\(Q(a)\)</span> directly.</p>
 </ul>
 </aside>
 </section>
-<section id="mab-example-with-value-estimation" class="slide level3">
-<h3>MAB example with value estimation</h3>
+<section id="mab-example-with-value-estimation" class="slide level3"
+data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">MAB example with value
+estimation</h3>
 <aside class="notes">
 <figure>
 <img data-src="../images/13-reinforcement-bandit.png"
@@ -431,8 +527,9 @@ estimation.</figcaption>
 </figure>
 </aside>
 </section>
-<section id="whats-missing" class="slide level3">
-<h3>What’s missing</h3>
+<section id="whats-missing" class="slide level3"
+data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">What’s missing</h3>
 <aside class="notes">
 <p>The MAB problem does not model:</p>
 <ul>
@@ -444,8 +541,9 @@ estimation.</figcaption>
 </aside>
 </section></section>
 <section>
-<section id="q-learning" class="title-slide slide level2">
-<h2>Q learning</h2>
+<section id="q-learning" class="title-slide slide level2"
+data-background-color="#ab82c5">
+<h2 data-background-color="#ab82c5">Q learning</h2>
 <aside class="notes">
 <p>Next, we will look more closely at Q learning, which also</p>
 <ul>
@@ -456,8 +554,9 @@ state-<em>action</em> pair</li>
 </ul>
 </aside>
 </section>
-<section id="q-table" class="slide level3">
-<h3>Q table</h3>
+<section id="q-table" class="slide level3"
+data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">Q table</h3>
 <ul>
 <li>Each row/column is an action</li>
 <li>Each column/row is a state</li>
@@ -474,8 +573,9 @@ table.</figcaption>
 </aside>
 </section>
 <section id="iterative-approximation-for-q-learning"
-class="slide level3">
-<h3>Iterative approximation for Q learning</h3>
+class="slide level3" data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">Iterative approximation for Q
+learning</h3>
 <ul>
 <li><p>observe state <span class="math inline">\(S_t\)</span>, then
 iteratively:</p>
@@ -503,10 +603,15 @@ times:</p>
 using greedy policy - not epsilon greedy!)</li>
 <li>minus previous estimate of Q value</li>
 </ul>
+<p>If <span class="math inline">\(S_{t+1}\)</span> is terminal, the max
+term is zero; otherwise, the max is over the actions possible in <span
+class="math inline">\(S_{t+1}\)</span>.</p>
 </aside>
 </section>
-<section id="q-table---example-with-two-steps" class="slide level3">
-<h3>Q table - example with two steps</h3>
+<section id="q-table---example-with-two-steps" class="slide level3"
+data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">Q table - example with two
+steps</h3>
 <aside class="notes">
 <figure>
 <img data-src="../images/rl-q-learning-after.png" style="width:80.0%"
@@ -514,29 +619,52 @@ alt="After two steps." />
 <figcaption aria-hidden="true">After two steps.</figcaption>
 </figure>
 <p>In practice, we want to learn environments with very large state
-space where we cannot enumerate a Q table like this. But, in place of a
-lookup table, we can learn underlying relationships using e.g. deep
-neural networks <span class="math inline">\(\rightarrow\)</span> deep Q
-learning.</p>
+space where we cannot enumerate a Q table like this.</p>
 </aside>
 <!-- example via HF: https://huggingface.co/learn/deep-rl-course/en/unit2/q-learning-example -->
-<!--
-
-### Loss function
-
-Bellman error: MSE between current $\hat{Q}$ and next one:
-
-$$L = \frac{1}{2} (r_t + \gamma \max_{a'} \hat{Q}(s,a') - \hat{Q}(s,a))^2$$ 
-
-### Gradient descent rule
-
-$$Q(s,a) \leftarrow Q(s,a) + \eta \left[ r + \gamma \max_{a'} Q(s',a') - Q(s,a) \right]$$
--->
+</section>
+<section id="q-learning-with-a-model" class="slide level3"
+data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">Q learning with a model</h3>
+<p>Instead of a table, compute <span
+class="math inline">\(Q(s,a)\)</span> with a model with parameters <span
+class="math inline">\(w\)</span>. With</p>
+<p><span class="math display">\[\text{error} = R_{t+1} + \gamma
+\max_{a&#39; \in \mathcal{A}} Q(S_{t+1}, a&#39;) - Q(S_t,
+A_t)\]</span></p>
+<p>update the parameters:</p>
+<p><span class="math display">\[w \leftarrow w + \alpha \cdot
+\text{error} \cdot \nabla_w Q(S_t, A_t)\]</span></p>
+<aside class="notes">
+<p>This is a gradient descent step on <span class="math inline">\(L =
+\frac{1}{2} \text{error}^2\)</span>, with the target considered
+fixed.</p>
+<p>The same parameters are used in every state, so what the agent learns
+in one state also applies in states it has never visited. A Q table
+learns each entry separately.</p>
+</aside>
+</section>
+<section id="q-learning-with-a-linear-model" class="slide level3"
+data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">Q learning with a linear model</h3>
+<p>If the model is linear in features <span
+class="math inline">\(f_i(s,a)\)</span>:</p>
+<p><span class="math display">\[Q(s, a) = \sum_{i=1}^{d} w_i f_i(s,
+a)\]</span></p>
+<p>then <span class="math inline">\(\frac{\partial Q}{\partial w_i} =
+f_i(s,a)\)</span>, and the update is</p>
+<p><span class="math display">\[w_i \leftarrow w_i + \alpha \cdot
+\text{error} \cdot f_i(S_t, A_t)\]</span></p>
+<aside class="notes">
+<p>If the model is a neural network on the “raw” state, this is deep Q
+learning.</p>
+</aside>
 </section></section>
 <section>
 <section id="multi-armed-bandits-with-policy-gradient-optimization"
-class="title-slide slide level2">
-<h2>Multi-armed bandits with policy gradient optimization</h2>
+class="title-slide slide level2" data-background-color="#ab82c5">
+<h2 data-background-color="#ab82c5">Multi-armed bandits with policy
+gradient optimization</h2>
 <aside class="notes">
 <ul>
 <li>our examples so far were value-based</li>
@@ -545,8 +673,10 @@ approach</li>
 </ul>
 </aside>
 </section>
-<section id="policy-preferences-for-bandit-case" class="slide level3">
-<h3>Policy preferences for bandit case</h3>
+<section id="policy-preferences-for-bandit-case" class="slide level3"
+data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">Policy preferences for bandit
+case</h3>
 <p>We want to learn a policy</p>
 <p><span class="math display">\[\pi_{\theta}(a ) =
 \mathbb{P}_{\pi_{\theta}} [A=a ]\]</span></p>
@@ -554,15 +684,16 @@ approach</li>
 vector of learned action preferences.</p>
 <aside class="notes">
 <ul>
-<li>this is again the one-state case; we’ll extend to multiple cases
+<li>this is again the one-state case; we’ll extend to multiple states
 shortly</li>
 <li>instead of learning action values, we’ll be updating the action
 preferences.</li>
 </ul>
 </aside>
 </section>
-<section id="softmax-policy" class="slide level3">
-<h3>Softmax policy</h3>
+<section id="softmax-policy" class="slide level3"
+data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">Softmax policy</h3>
 <p>The softmax function converts preference vector <span
 class="math inline">\(\theta\)</span> into a probability distribution
 over actions:</p>
@@ -572,8 +703,9 @@ e^{\theta_{b}}}.
 \]</span></p>
 </section>
 <section id="iterative-approximation-for-bandit-with-policy-gradient"
-class="slide level3">
-<h3>Iterative approximation for bandit with policy gradient</h3>
+class="slide level3" data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">Iterative approximation for bandit
+with policy gradient</h3>
 <p>After selecting action <span class="math inline">\(A_t\)</span> and
 receiving reward <span class="math inline">\(R_t\)</span>, the action
 preferences are updated by:</p>
@@ -595,8 +727,10 @@ average, increase action preference, decrease preference for other
 actions. We’ll show later how this expression is derived exactly.</p>
 </aside>
 </section>
-<section id="mab-example-with-policy-gradient" class="slide level3">
-<h3>MAB example with policy gradient</h3>
+<section id="mab-example-with-policy-gradient" class="slide level3"
+data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">MAB example with policy
+gradient</h3>
 <aside class="notes">
 <figure>
 <img data-src="../images/13-reinforcement-bandit-policy.png"
@@ -606,8 +740,9 @@ gradient.</figcaption>
 </figure>
 </aside>
 </section>
-<section id="whats-missing-again" class="slide level3">
-<h3>What’s missing (again)</h3>
+<section id="whats-missing-again" class="slide level3"
+data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">What’s missing (again)</h3>
 <aside class="notes">
 <p>The MAB problem does not model:</p>
 <ul>
@@ -618,8 +753,9 @@ gradient.</figcaption>
 </ul>
 </aside>
 </section></section>
-<section id="general-policy-gradient" class="title-slide slide level2">
-<h2>General policy gradient</h2>
+<section id="general-policy-gradient" class="title-slide slide level2"
+data-background-color="#ab82c5">
+<h2 data-background-color="#ab82c5">General policy gradient</h2>
 <p>Optimize a parameterized policy over actions <em>and</em> states</p>
 <p><span class="math display">\[\pi_\theta(a_t \mid s_t)\]</span></p>
 <p>using gradient ascent on the expected return <em>over many
@@ -635,12 +771,14 @@ lower return less likely, even if the effect is delayed.</p>
 </section>
 
 <section>
-<section id="reinforce-algorithm" class="title-slide slide level2">
-<h2>REINFORCE algorithm</h2>
+<section id="reinforce-algorithm" class="title-slide slide level2"
+data-background-color="#ab82c5">
+<h2 data-background-color="#ab82c5">REINFORCE algorithm</h2>
 
 </section>
-<section id="gradient-of-the-log-policy" class="slide level3">
-<h3>Gradient of the log policy</h3>
+<section id="gradient-of-the-log-policy" class="slide level3"
+data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">Gradient of the log policy</h3>
 <p><span class="math display">\[
 \begin{aligned}
 \nabla_\theta J(\theta)
@@ -666,11 +804,20 @@ lower return less likely, even if the effect is delayed.</p>
                 G_t \,
                 \nabla_\theta \ln \pi_\theta(a_t \mid s_t)
         \right]
-        &amp;&amp; \text{Turn into product over timesteps (sum of logs)}
-\\[6pt]
+        &amp;&amp; \text{Sum of logs over timesteps; } a_t \text{ only
+affects later rewards} \\[6pt]
 \end{aligned}
 \]</span></p>
 <!-- This log-derivative trick follows from the chain rule https://andrewcharlesjones.github.io/journal/log-derivative.html -->
+<aside class="notes">
+<p>Last step: <span class="math inline">\(\ln \pi_\theta(\tau)\)</span>
+is a sum of <span class="math inline">\(\ln \pi_\theta(a_t \mid
+s_t)\)</span> over time steps (state transitions do not depend on <span
+class="math inline">\(\theta\)</span>), and <span
+class="math inline">\(G(\tau)\)</span> becomes <span
+class="math inline">\(G_t\)</span> because <span
+class="math inline">\(a_t\)</span> cannot affect earlier rewards.</p>
+</aside>
 <!-- 
 
 
@@ -720,8 +867,9 @@ $$\nabla_\theta J(\theta)
 -->
 </section>
 <section id="gradient-of-the-log-policy-update-rule"
-class="slide level3">
-<h3>Gradient of the log policy update rule</h3>
+class="slide level3" data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">Gradient of the log policy update
+rule</h3>
 <p>This gives us the REINFORCE update:</p>
 <p><span class="math display">\[\theta_{t+1} \leftarrow \theta_t +
 \alpha G_t\, \nabla_\theta \ln \pi_\theta(a_t \mid s_t)\]</span></p>
@@ -729,8 +877,9 @@ class="slide level3">
 end of the episode.</p>
 </section>
 <section id="gradient-of-the-log-policy-for-softmax"
-class="slide level3">
-<h3>Gradient of the log policy for softmax</h3>
+class="slide level3" data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">Gradient of the log policy for
+softmax</h3>
 <p><span class="math display">\[
 \begin{aligned}
 \pi_\theta(a \mid s)
@@ -751,8 +900,9 @@ e^{\theta_{s,b}} \right)
 \]</span></p>
 </section>
 <section id="gradient-of-the-log-policy-for-softmax-derivative"
-class="slide level3">
-<h3>Gradient of the log policy for softmax (derivative)</h3>
+class="slide level3" data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">Gradient of the log policy for
+softmax (derivative)</h3>
 <p>Taking derivative with respect to <span
 class="math inline">\(\theta_{s,a&#39;}\)</span>:</p>
 <p><span class="math display">\[
@@ -766,8 +916,9 @@ class="math inline">\(\theta_{s,a&#39;}\)</span>:</p>
 \]</span></p>
 </section>
 <section id="gradient-of-the-log-policy-for-softmax-first-term"
-class="slide level3">
-<h3>Gradient of the log policy for softmax (first term)</h3>
+class="slide level3" data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">Gradient of the log policy for
+softmax (first term)</h3>
 <p>First term:</p>
 <p><span class="math display">\[
 \frac{\partial}{\partial \theta_{s,a&#39;}}\theta_{s,a}
@@ -786,8 +937,9 @@ class="slide level3">
 </aside>
 </section>
 <section id="gradient-of-the-log-policy-for-softmax-second-term"
-class="slide level3">
-<h3>Gradient of the log policy for softmax (second term)</h3>
+class="slide level3" data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">Gradient of the log policy for
+softmax (second term)</h3>
 <p><span class="math display">\[
 \begin{aligned}
 \frac{\partial}{\partial \theta_{s,a&#39;}} \ln \left( \sum_{b \in
@@ -809,8 +961,9 @@ e^{\theta_{s,b}}}
 \]</span></p>
 </section>
 <section id="gradient-of-the-log-policy-for-softmax-final"
-class="slide level3">
-<h3>Gradient of the log policy for softmax (final)</h3>
+class="slide level3" data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">Gradient of the log policy for
+softmax (final)</h3>
 <p><span class="math display">\[
 \frac{\partial}{\partial \theta_{s,a&#39;}} \ln \pi_\theta(a \mid s)
 =
@@ -821,8 +974,9 @@ class="slide level3">
 \]</span></p>
 </section>
 <section id="iterative-approximation-for-policy-gradient-reinforce"
-class="slide level3">
-<h3>Iterative approximation for policy gradient (REINFORCE)</h3>
+class="slide level3" data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">Iterative approximation for policy
+gradient (REINFORCE)</h3>
 <p>After <em>entire</em> trajectory/episode (all rewards are known,
 Monte Carlo sampling), compute for each time <span
 class="math inline">\(t\)</span>:</p>
@@ -833,25 +987,29 @@ G_t
         &amp;&amp; \text{Discounted return starting at } t \\[6pt]
     &amp; \nabla_\theta \ln \pi_\theta(a_t \mid s_t)
         &amp;&amp; \text{Gradient of the log policy with respect to }
-\theta(s_t, a_t) \\[6pt]
+\theta(s_t, a&#39;) \text{ for each action } a&#39; \\[6pt]
 \end{aligned}
 \]</span></p>
 <p>and apply</p>
 <p><span class="math display">\[\theta_{t+1} \leftarrow \theta_t +
 \alpha G_t\, \nabla_\theta \ln \pi_\theta(a_t \mid s_t)\]</span></p>
 </section>
-<section id="mab-with-policy-gradient-vs-reinforce"
-class="slide level3">
-<h3>MAB with policy gradient vs REINFORCE</h3>
+<section id="mab-with-policy-gradient-vs-reinforce" class="slide level3"
+data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">MAB with policy gradient vs
+REINFORCE</h3>
 <p>With one state, one action per episode, REINFORCE becomes:</p>
 <p><span class="math display">\[
 \begin{aligned}
 \theta_{t+1}
     &amp;= \theta_t + \alpha R_t \,\nabla_\theta \ln \pi_\theta(A_t)
         &amp;&amp; \text{REINFORCE with one state, one action} \\[6pt]
+\theta_{t+1}
     &amp;= \theta_t + \alpha (R_t - b_t)\,\nabla_\theta \ln
 \pi_\theta(A_t)
-        &amp;&amp; \text{Incorporate a baseline } b_t \\[6pt]
+        &amp;&amp; \text{Subtract a baseline } b_t \text{ (same expected
+gradient)} \\[6pt]
+\theta_{t+1,a}
     &amp;=
 \begin{cases}
 \theta_{t,a} + \alpha (R_t - b_t)\bigl(1 - \pi_t(a)\bigr), &amp;
@@ -862,10 +1020,12 @@ A_t,
         &amp;&amp; \text{Substitute softmax gradient}
 \end{aligned}
 \]</span></p>
-<p>which is exactly what we used for MAB.</p>
+<p>which is exactly what we used for MAB, with <span
+class="math inline">\(b_t = \bar{R}_t\)</span>.</p>
 </section>
-<section id="example-for-reinforce" class="slide level3">
-<h3>Example for REINFORCE</h3>
+<section id="example-for-reinforce" class="slide level3"
+data-background-color="#f2f2f2">
+<h3 data-background-color="#f2f2f2">Example for REINFORCE</h3>
 <aside class="notes">
 <figure>
 <img data-src="../images/13-reinforcement-reinforce.png"
@@ -888,14 +1048,11 @@ Notation note:
 -->
 </aside>
 </section></section>
-<section id="summary" class="title-slide slide level2">
-<h2>Summary</h2>
-
-</section>
     </div>
   </div>
 
   <script src="reveal.js-master/dist/reveal.js"></script>
+<script src="reveal.js-master/plugin/chalkboard/plugin.js"></script>
 
   <!-- reveal.js plugins -->
   <script src="reveal.js-master/plugin/notes/notes.js"></script>
@@ -926,7 +1083,7 @@ Notation note:
         progress: true,
 
         // Display the page number of the current slide
-        slideNumber: false,
+        slideNumber: "c/t",
 
         // 'all', 'print', or 'speaker'
         showSlideNumber: 'all',
@@ -1048,9 +1205,19 @@ Notation note:
         // viewDistance in order to save resources.
         mobileViewDistance: 2,
 
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1280,
+
+        height: 700,
+
+        maxScale: 1,
+
         math: {
           mathjax: '/usr/share/javascript/mathjax/MathJax.js',
           config: 'TeX-AMS_HTML-full',
+          TeX: { extensions: ['color.js'] },
           tex2jax: {
             inlineMath: [['\\(','\\)']],
             displayMath: [['\\[','\\]']],
@@ -1065,8 +1232,14 @@ Notation note:
           },
         },
 
-        // reveal.js plugins
+              chalkboard: {
+          grid: false,
+          theme: "whiteboard",
+        },
+
+  // reveal.js plugins
         plugins: [
+          RevealChalkboard,
           RevealMath,
           RevealNotes,
           RevealSearch,
