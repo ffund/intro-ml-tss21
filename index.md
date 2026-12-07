@@ -120,7 +120,7 @@ _Fraida Fund_
 ## Week 12: Reinforcement learning
 
 * Handout: Reinforcement learning <a href="slides/10-rl.pdf"><img src="/intro-ml-tss21/pdf.svg" alt="PDF" height="20px"></a>
-* Notebook: Reinforcement learning [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1MnFeOnv3AlTRX_fAxVz-M2ZckOHp_C_T?usp=sharing)
+* Notebook: Reinforcement learning [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ffund/ml-notebooks/blob/master/notebooks/10-reinforcement-learning.ipynb)
 
 ## Week 13: Deploying machine learning systems
 
